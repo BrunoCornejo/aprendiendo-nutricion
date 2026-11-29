@@ -1,146 +1,107 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react'
 
-const BANCO = [
-  { p: "¿La banana de noche engorda?", op: ["Sí, se hace alfajor", "No, es mito", "Solo si es par"], c: 1, ok: "¡Al fin una! No engorda de noche. Engorda comer como lima nueva.", mal: "¿La banana tiene reloj? ¡Comela tranquilo, che!" },
-  { p: "¿El agua con limón quema grasa?", op: ["Sí, es magia", "No, es agua con limón", "Solo si es caro"], c: 1, ok: "¡Exacto! Es agua. No es poción de Harry Potter.", mal: "¡Si quemara grasa ya seríamos todos flacos tomando limonada!" },
-  { p: "¿Hay que dejar el pan?", op: ["Sí, es el demonio", "No, con moderación", "Solo los lunes"], c: 1, ok: "¡Bien! El problema no es el pan, es comerte la panadería.", mal: "¡El pan no te hizo nada! ¡Basta de culparlo!" },
-  { p: "¿El huevo hace mal?", op: ["Sí, uno al mes", "No, es super sano", "Solo la clara"], c: 1, ok: "¡Genio! El huevo es proteína pura.", mal: "¡Estamos en 2026! ¡El huevo ya fue perdonado!" },
-  { p: "¿La palta engorda?", op: ["Sí, prohibida", "No, es grasa buena", "Solo si es grande"], c: 1, ok: "¡Bien! Es grasa buena, te hace bien al corazón.", mal: "¡No es lo mismo que una hamburguesa! ¡Es grasa buena!" },
-  { p: "¿El jugo es igual que la fruta?", op: ["Sí, igual", "No, mejor la fruta", "El jugo es mejor"], c: 1, ok: "¡Perfecto! La fruta entera te llena y tiene fibra.", mal: "¡El jugo es azúcar sin fibra! ¡Comete la naranja entera!" },
-  { p: "¿La papa engorda?", op: ["Sí, veneno", "No, si no la fríes", "Solo de noche"], c: 1, ok: "¡Eso! Hervida o al horno va de diez.", mal: "¡No engorda la papa! ¡Engorda la fuente de crema que le pones!" },
-  { p: "¿Lo light es libre?", op: ["Sí, es light", "No, tiene calorías", "Sí, todo lo que quieras"], c: 1, ok: "¡Exacto! Light no es libre.", mal: "¡Light no es que podés comerte 10! ¡Ojo!" },
-  { p: "¿Saltarse desayuno engorda?", op: ["Sí, el doble", "No, no pasa nada", "Solo lunes"], c: 1, ok: "¡Bien! Si no tenés hambre, no pasa nada.", mal: "¡No engordás por no desayunar! ¡Deja de sufrir al pedo!" },
-  { p: "¿La miel es dietética?", op: ["Sí, no engorda", "No, es azúcar igual", "No tiene calorías"], c: 1, ok: "¡Muy bien! Es rica pero es azúcar igual.", mal: "¡Que sea de abeja no la hace dietética! ¡Es azúcar!" },
-];
+const VEGETALES = [
+  { emoji: '🥦', nombre: 'Brócoli', cara: '😎' },
+  { emoji: '🍅', nombre: 'Tomatito', cara: '🤨' },
+  { emoji: '🥕', nombre: 'Zanahoria', cara: '😏' },
+  { emoji: '🍆', nombre: 'Berenjena', cara: '🫠' },
+]
 
-function mezclar(a) { return [...a].sort(() => Math.random() - 0.5); }
+const PREGUNTAS_BASE = [
+  { q: "¿Cuántas calorías tiene un alfajor?", a: "Mirá, si te lo comes pensando en calorías, ya cagaste. Tiene como 300, pero ¿a quién le importa? Es un alfajor, disfrutalo y dejá de romper las bolas contando calorías.", nutrientes: "Azúcar, harina, y felicidad." },
+  { q: "¿La palta engorda?", a: "¿Engorda? La puta madre, otra vez con lo mismo. La palta tiene grasa buena, no es que te vas a convertir en palta. Comete media y dejá de preguntar boludeces.", nutrientes: "Grasa buena, potasio, te hace bien." },
+  { q: "¿Es mejor comer de noche o de día?", a: "Dale, ¿en serio? El cuerpo no tiene reloj que dice 'uy son las 10pm, ahora todo engorda'. Si tenés hambre, comé. Si no, no. No es tan difícil, che.", nutrientes: "Depende de vos, no de la hora." },
+  { q: "¿Cuánta agua tengo que tomar?", a: "La que tengas sed, no hay un número mágico, la concha de la lora. No sos un cactus con calculadora. Si tenés la boca seca, tomá agua. Fin.", nutrientes: "Agua, H2O, lo que toma la gente normal." },
+]
+
+function generarPreguntaAleatoria() {
+  const alimentos = ["milanesa", "empanada", "asado", "mate", "fernet", "choripán", "pizza", "hamburguesa", "ensalada", "sushi", "tacos", "papas fritas"]
+  const dudas = ["engorda", "es sana", "cuántas calorías tiene", "me hace mal si como de noche", "cuántas puedo comer", "es mejor que", "me ayuda a bajar de peso"]
+  const alimento = alimentos[Math.floor(Math.random() * alimentos.length)]
+  const duda = dudas[Math.floor(Math.random() * dudas.length)]
+  
+  return {
+    q: `¿La ${alimento} ${duda}?`,
+    a: `Uff, otra vez con la ${alimento}. Mirá, si te gusta la ${alimento}, cometela. Si te cae mal, no. ¿Para qué carajo querés que te haga una tesis? Tiene nutrientes, tiene calorías, como todo en la vida. Dejá de sobrepensar y comé como gente normal, la puta madre.`,
+    nutrientes: `Tiene de todo un poco. No te vas a morir por una ${alimento}.`
+  }
+}
 
 export default function App() {
-  const [cola, setCola] = useState(() => mezclar(BANCO));
-  const [i, setI] = useState(0);
-  const [puntos, setPuntos] = useState(0);
-  const [feedback, setFeedback] = useState(false);
-  const [esCorrecta, setEsCorrecta] = useState(false);
-  const [texto, setTexto] = useState("");
-  const [hablando, setHablando] = useState(false);
-  const [enojado, setEnojado] = useState(false);
+  const [preguntaActual, setPreguntaActual] = useState(PREGUNTAS_BASE[0])
+  const [posiciones, setPosiciones] = useState(VEGETALES.map(() => ({ x: Math.random() * 80, y: Math.random() * 60 })))
+  const [hablando, setHablando] = useState(null)
+  const synthRef = useRef(window.speechSynthesis)
 
   useEffect(() => {
-    const cargar = () => window.speechSynthesis.getVoices();
-    cargar();
-    window.speechSynthesis.onvoiceschanged = cargar;
-  }, []);
+    const interval = setInterval(() => {
+      setPosiciones(prev => prev.map(p => ({
+        x: Math.max(0, Math.min(90, p.x + (Math.random() - 0.5) * 10)),
+        y: Math.max(0, Math.min(80, p.y + (Math.random() - 0.5) * 5))
+      })))
+    }, 800)
+    return () => clearInterval(interval)
+  }, [])
 
-  const hablar = (t, esEnojado = false) => {
-    window.speechSynthesis.cancel();
-    setHablando(true);
-    setEnojado(esEnojado);
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = 'es-AR';
-    u.rate = esEnojado ? 0.95 : 0.88;
-    u.pitch = esEnojado ? 0.7 : 1.25;
-    const voces = window.speechSynthesis.getVoices();
-    // ESTA ES LA VOZ MÁS HUMANA QUE EXISTE EN EL NAVEGADOR
-    const vh = voces.find(v => v.name === 'Google español de EE. UU.') ||
-               voces.find(v => v.name.includes('Google') && v.lang.includes('es-US')) ||
-               voces.find(v => v.name.includes('Natural') && v.lang.includes('es')) ||
-               voces.find(v => v.name.includes('Sabina')) ||
-               voces.find(v => v.name.includes('Google') && v.lang.includes('es')) ||
-               voces.find(v => v.lang === 'es-AR') ||
-               voces.find(v => v.lang.startsWith('es'));
-    if (vh) u.voice = vh;
-    u.onend = () => setHablando(false);
-    window.speechSynthesis.speak(u);
-  };
+  const hablar = (texto, index) => {
+    synthRef.current.cancel()
+    const utterance = new SpeechSynthesisUtterance(texto)
+    utterance.lang = 'es-AR'
+    utterance.rate = 1.1
+    utterance.pitch = 0.9
+    setHablando(index)
+    utterance.onend = () => setHablando(null)
+    synthRef.current.speak(utterance)
+  }
 
-  const responder = (idx) => {
-    const q = cola[i];
-    const ok = idx === q.c;
-    setEsCorrecta(ok);
-    setFeedback(true);
-    if (ok) {
-      setPuntos(p => p + 10);
-      setTexto(q.ok);
-      hablar(q.ok, false);
-    } else {
-      setPuntos(p => p - 5);
-      setTexto(q.mal);
-      hablar(q.mal, true);
-    }
-  };
-
-  const siguiente = () => {
-    window.speechSynthesis.cancel();
-    setHablando(false);
-    setFeedback(false);
-    if (i + 1 >= cola.length) {
-      setCola(mezclar(BANCO));
-      setI(0);
-    } else setI(i + 1);
-  };
-
-  const q = cola[i];
+  const siguientePregunta = () => {
+    const nueva = Math.random() > 0.3 ? generarPreguntaAleatoria() : PREGUNTAS_BASE[Math.floor(Math.random() * PREGUNTAS_BASE.length)]
+    setPreguntaActual(nueva)
+  }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff0f5', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '15px', fontFamily: 'Fredoka, sans-serif' }}>
-      <style>{`
-        @keyframes flotar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-        @keyframes hablar { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(0.3)} }
-        .verdura { animation: flotar 2.5s ease-in-out infinite; }
-        .boca-hablando { animation: hablar 0.15s infinite; }
-      `}</style>
-
-      <div style={{ background: 'white', padding: '25px', borderRadius: '25px', maxWidth: '420px', width: '100%', boxShadow: '0 15px 35px rgba(0,0,0,0.1)', textAlign: 'center' }}>
-        
-        {/* VERDURAS CON CARA */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginBottom: '10px' }}>
-          {/* BROCOLI */}
-          <div className="verdura" style={{ width: '70px', height: '70px', background: '#4caf50', borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', border: enojado && hablando ? '3px solid red' : '3px solid #388e3c' }}>
-            <div style={{ position: 'absolute', top: '18px', display: 'flex', gap: '12px' }}>
-              <div style={{ width: '8px', height: '8px', background: 'black', borderRadius: '50%' }}></div>
-              <div style={{ width: '8px', height: '8px', background: 'black', borderRadius: '50%' }}></div>
+    <div style={{ minHeight: '100vh', background: '#fef9e7', padding: '20px', fontFamily: 'system-ui', position: 'relative', overflow: 'hidden' }}>
+      <h1 style={{ textAlign: 'center' }}>🥦 Aprendiendo Nutrición con Vegetales que te putean 🍅</h1>
+      
+      <div style={{ position: 'relative', height: '300px', border: '3px dashed #4caf50', borderRadius: '20px', margin: '20px 0', background: 'white' }}>
+        {VEGETALES.map((v, i) => (
+          <div key={i} 
+            onClick={() => hablar(preguntaActual.a, i)}
+            style={{ 
+              position: 'absolute', 
+              left: `${posiciones[i].x}%`, 
+              top: `${posiciones[i].y}%`,
+              fontSize: '50px',
+              cursor: 'pointer',
+              transition: 'all 0.8s ease-in-out',
+              transform: hablando === i ? 'scale(1.3)' : 'scale(1)',
+              textAlign: 'center',
+              userSelect: 'none'
+            }}>
+            <div style={{ position: 'relative' }}>
+              <span>{v.emoji}</span>
+              <span style={{ position: 'absolute', top: '-5px', right: '-10px', fontSize: '20px' }}>{hablando === i ? '🗣️' : v.cara}</span>
             </div>
-            <div className={hablando ? 'boca-hablando' : ''} style={{ position: 'absolute', top: '38px', width: enojado ? '22px' : '14px', height: enojado ? '6px' : '10px', background: enojado ? '#b71c1c' : '#3e2723', borderRadius: enojado ? '2px' : '0 0 10px 10px', transformOrigin: 'center' }}></div>
-            <div style={{ position: 'absolute', bottom: '-8px', width: '12px', height: '15px', background: '#8bc34a', borderRadius: '3px' }}></div>
-          </div>
-
-          {/* ZANAHORIA */}
-          <div className="verdura" style={{ width: '50px', height: '70px', background: '#ff9800', borderRadius: '50% 50% 50% 50% / 20% 20% 80% 80%', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', animationDelay: '0.5s', border: !enojado && hablando ? '3px solid #ff5722' : '3px solid #ef6c00' }}>
-            <div style={{ position: 'absolute', top: '20px', display: 'flex', gap: '10px' }}>
-              <div style={{ width: '6px', height: '6px', background: 'black', borderRadius: '50%' }}></div>
-              <div style={{ width: '6px', height: '6px', background: 'black', borderRadius: '50%' }}></div>
+            <div style={{ fontSize: '12px', background: 'black', color: 'white', borderRadius: '10px', padding: '2px 6px' }}>{v.nombre}</div>
+            <div style={{ width: '8px', height: '15px', background: '#795548', margin: '0 auto', borderRadius: '0 0 5px 5px' }}></div>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
+              <div style={{ width: '10px', height: '3px', background: '#795548' }}></div>
+              <div style={{ width: '10px', height: '3px', background: '#795548' }}></div>
             </div>
-            <div className={hablando ? 'boca-hablando' : ''} style={{ position: 'absolute', top: '35px', width: '10px', height: '8px', background: '#3e2723', borderRadius: '0 0 10px 10px' }}></div>
-            <div style={{ position: 'absolute', top: '-10px', fontSize: '20px' }}>🌿</div>
           </div>
+        ))}
+      </div>
+
+      <div style={{ background: 'white', padding: '20px', borderRadius: '20px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)', maxWidth: '600px', margin: '0 auto' }}>
+        <h2>❓ {preguntaActual.q}</h2>
+        <p><b>Respuesta:</b> {preguntaActual.a}</p>
+        <p style={{ color: '#4caf50' }}><b>🍽️ Nutrientes:</b> {preguntaActual.nutrientes}</p>
+        <div style={{ display: 'flex', gap: '10px', marginTop: '15px' }}>
+          <button onClick={() => hablar(preguntaActual.a, 0)} style={{ flex: 1, padding: '12px', background: '#4caf50', color: 'white', border: 'none', borderRadius: '10px', fontSize: '16px', cursor: 'pointer' }}>🔊 Que me putee el vegetal</button>
+          <button onClick={siguientePregunta} style={{ flex: 1, padding: '12px', background: '#ff9800', color: 'white', border: 'none', borderRadius: '10px', fontSize: '16px', cursor: 'pointer' }}>➡️ Otra pregunta infinita</button>
         </div>
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '14px' }}>
-          <span>🥦 INFINITO</span>
-          <span style={{ background: puntos < 0 ? '#ffcdd2' : '#c8e6c9', padding: '4px 10px', borderRadius: '20px', color: puntos < 0 ? '#c62828' : '#2e7d32' }}>⭐ {puntos} pts</span>
-        </div>
-
-        <h2 style={{ marginTop: '15px', color: '#333', minHeight: '55px' }}>{q.p}</h2>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '15px' }}>
-          {q.op.map((op, idx) => (
-            <button key={idx} onClick={() => !feedback && responder(idx)} disabled={feedback}
-              style={{ padding: '13px', borderRadius: '12px', border: '2px solid #ffc2d1', background: feedback ? (idx === q.c ? '#d4edda' : '#f8d7da') : 'white', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}>
-              {op}
-            </button>
-          ))}
-        </div>
-
-        {feedback && (
-          <div style={{ marginTop: '18px', background: esCorrecta ? '#e8f5e9' : '#fce4ec', padding: '14px', borderRadius: '14px', border: `2px solid ${esCorrecta ? '#4caf50' : '#ff1744'}` }}>
-            <p style={{ fontWeight: 'bold', color: esCorrecta ? '#2e7d32' : '#c62828', margin: 0 }}>{texto}</p>
-            <button onClick={siguiente} style={{ marginTop: '12px', background: esCorrecta ? '#4caf50' : '#ff1744', color: 'white', border: 'none', padding: '12px 28px', borderRadius: '25px', fontWeight: 'bold', cursor: 'pointer', fontSize: '15px' }}>
-              SIGUIENTE ➡️
-            </button>
-          </div>
-        )}
-        <p style={{ fontSize: '11px', color: '#bbb', marginTop: '12px' }}>Usá Chrome en el celu para voz 100% humana</p>
+        <p style={{ textAlign: 'center', fontSize: '12px', marginTop: '10px', color: '#888' }}>Tocá cualquier vegetal, se mueven solos con cara, cuerpo, brazos y patitas. Preguntas infinitas, siempre distintas.</p>
       </div>
     </div>
-  );
+  )
 }
