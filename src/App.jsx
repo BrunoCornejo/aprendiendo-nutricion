@@ -3,82 +3,85 @@ import { useState, useEffect } from 'react';
 const preguntas = [
   {
     pregunta: "¿La banana de noche engorda?",
-    opciones: ["Sí, después de las 18", "No, es mito", "Solo si es madura"],
+    opciones: ["Sí, después de las 18 se hace alfajor", "No, es mito", "Solo si la mirás feo"],
     correcta: 1,
-    explicacion: "¡Muy bien! La banana no engorda de noche. Lo que importa es cuántas calorías comes en todo el día, no la hora. Es un mito muy común."
+    correctaTxt: "¡Al fin una! No, no engorda de noche. Lo que engorda es comer como si no hubiera mañana.",
+    incorrectaTxt: "¿En serio? ¿La banana tiene reloj? ¡Deja de creer en TikTok y comé la banana tranquilo!"
   },
   {
-    pregunta: "¿El agua con limón en ayunas quema grasa?",
-    opciones: ["Sí, muchísima", "No, solo te hidrata", "Solo si es tibia"],
+    pregunta: "¿El agua con limón quema grasa?",
+    opciones: ["Obvio, es magia", "No, es agua con gusto a limón", "Sí, pero tiene que ser de limón caro"],
     correcta: 1,
-    explicacion: "¡Exacto! El agua con limón no quema grasa mágicamente. Solo te ayuda a hidratarte, que es muy bueno, pero no es milagrosa."
+    correctaTxt: "¡Bravo! Es solo agua. No es poción mágica de Harry Potter.",
+    incorrectaTxt: "¡No! ¡Si quemara grasa ya seríamos todos flacos tomando limonada! ¡Es agua, nada más!"
   },
   {
-    pregunta: "¿Hay que dejar de comer pan para adelgazar?",
-    opciones: ["Sí, totalmente", "No, se puede comer con moderación", "Solo integral"],
+    pregunta: "¿Hay que dejar el pan?",
+    opciones: ["Sí, el pan es el demonio", "No, con moderación se puede", "Solo si es lunes"],
     correcta: 1,
-    explicacion: "¡Correcto! No hace falta dejar el pan. Se puede comer una porción moderada dentro de una dieta equilibrada."
+    correctaTxt: "¡Exacto! El problema no es el pan, es comerte la panadería entera.",
+    incorrectaTxt: "¡Deja de satanizar el pan! ¡El pan no te hizo nada! ¡El problema sos vos con 3 kilos de pan por día!"
   }
 ];
 
 export default function App() {
   const [actual, setActual] = useState(0);
+  const [puntos, setPuntos] = useState(0);
   const [mostrarFeedback, setMostrarFeedback] = useState(false);
   const [esCorrecta, setEsCorrecta] = useState(false);
+  const [textoFeedback, setTextoFeedback] = useState("");
 
-  // Cargar voces al iniciar
   useEffect(() => {
-    const cargarVoces = () => {
-      window.speechSynthesis.getVoices();
-    };
+    const cargarVoces = () => window.speechSynthesis.getVoices();
     cargarVoces();
     window.speechSynthesis.onvoiceschanged = cargarVoces;
+    setTimeout(cargarVoces, 300);
   }, []);
 
-  const hablar = (texto) => {
+  const hablar = (texto, enojado = false) => {
     window.speechSynthesis.cancel();
-    
-    const utterance = new SpeechSynthesisUtterance(texto);
-    utterance.lang = 'es-AR';
-    utterance.rate = 0.85; // Más lento para que se entienda
-    utterance.pitch = 1.1;
-    utterance.volume = 1;
-
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'es-AR';
+    u.rate = enojado ? 1.0 : 0.88;
+    u.pitch = enojado ? 0.85 : 1.15;
+    u.volume = 1;
     const voces = window.speechSynthesis.getVoices();
-    const vozIdeal = 
+    const vozHumana =
+      voces.find(v => v.name.includes('Google') && v.lang.includes('es-US')) ||
       voces.find(v => v.name.includes('Google') && v.lang.includes('es')) ||
+      voces.find(v => v.name.includes('Sabina')) ||
       voces.find(v => v.lang === 'es-AR') ||
       voces.find(v => v.lang === 'es-MX') ||
       voces.find(v => v.lang.startsWith('es'));
-
-    if (vozIdeal) {
-      utterance.voice = vozIdeal;
-    }
-
-    window.speechSynthesis.speak(utterance);
+    if (vozHumana) u.voice = vozHumana;
+    window.speechSynthesis.speak(u);
   };
 
   const responder = (index) => {
     const correcta = index === preguntas[actual].correcta;
     setEsCorrecta(correcta);
     setMostrarFeedback(true);
-    
     if (correcta) {
-      hablar(preguntas[actual].explicacion);
+      setPuntos(p => p + 10);
+      setTextoFeedback(preguntas[actual].correctaTxt);
+      hablar(preguntas[actual].correctaTxt, false);
     } else {
-      hablar("No es esa. " + preguntas[actual].explicacion);
+      setPuntos(p => p - 5);
+      setTextoFeedback(preguntas[actual].incorrectaTxt);
+      hablar(preguntas[actual].incorrectaTxt, true);
     }
   };
 
   const siguiente = () => {
     window.speechSynthesis.cancel();
     if (actual < preguntas.length - 1) {
-      setActual(actual + 1);
+      setActual(a => a + 1);
       setMostrarFeedback(false);
     } else {
+      hablar(`Terminaste. Hiciste ${puntos} puntos. ${puntos > 15 ? 'Zafaste.' : 'Un desastre.'}`, puntos < 15);
       setActual(0);
+      setPuntos(0);
       setMostrarFeedback(false);
-      hablar("¡Felicitaciones! Terminaste el juego. ¡Sos un genio de la nutrición!");
     }
   };
 
@@ -87,39 +90,23 @@ export default function App() {
   return (
     <div style={{ minHeight: '100vh', background: '#fff0f5', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
       <div style={{ background: 'white', padding: '30px', borderRadius: '20px', maxWidth: '500px', width: '100%', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '15px' }}>🍎 🥦 🍌 {actual + 1} / {preguntas.length}</div>
-        
-        <h2 style={{ textAlign: 'center', color: '#333' }}>{q.pregunta}</h2>
-        
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', color: '#333' }}>
+          <span>🍎 🥦 🍌 {actual + 1} / {preguntas.length}</span>
+          <span style={{ color: puntos < 0 ? 'red' : '#4caf50' }}>Puntos: {puntos}</span>
+        </div>
+        <h2 style={{ textAlign: 'center', color: '#333', marginTop: '20px' }}>{q.pregunta}</h2>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
           {q.opciones.map((op, i) => (
-            <button
-              key={i}
-              onClick={() => !mostrarFeedback && responder(i)}
-              disabled={mostrarFeedback}
-              style={{
-                padding: '12px',
-                borderRadius: '10px',
-                border: '2px solid #ffc2d1',
-                background: mostrarFeedback ? (i === q.correcta ? '#d4edda' : '#f8d7da') : 'white',
-                cursor: 'pointer',
-                fontSize: '16px'
-              }}
-            >
+            <button key={i} onClick={() => !mostrarFeedback && responder(i)} disabled={mostrarFeedback}
+              style={{ padding: '12px', borderRadius: '10px', border: '2px solid #ffc2d1', background: mostrarFeedback ? (i === q.correcta ? '#d4edda' : '#f8d7da') : 'white', cursor: 'pointer', fontSize: '16px' }}>
               {op}
             </button>
           ))}
         </div>
-
         {mostrarFeedback && (
-          <div style={{ marginTop: '20px', background: '#f8f9fa', padding: '15px', borderRadius: '10px', textAlign: 'center' }}>
-            <p style={{ color: esCorrecta ? 'green' : '#d63384' }}>
-              {q.explicacion}
-            </p>
-            <button
-              onClick={siguiente}
-              style={{ marginTop: '10px', background: '#ff69a6', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '20px', fontWeight: 'bold', cursor: 'pointer' }}
-            >
+          <div style={{ marginTop: '20px', background: esCorrecta ? '#e8f5e9' : '#fce4ec', padding: '15px', borderRadius: '10px', textAlign: 'center', border: `2px solid ${esCorrecta ? '#4caf50' : '#ff1744'}` }}>
+            <p style={{ fontWeight: 'bold', color: esCorrecta ? 'green' : '#c62828' }}>{textoFeedback}</p>
+            <button onClick={siguiente} style={{ marginTop: '10px', background: esCorrecta ? '#4caf50' : '#ff1744', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '20px', fontWeight: 'bold', cursor: 'pointer' }}>
               SIGUIENTE
             </button>
           </div>
