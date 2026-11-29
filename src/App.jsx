@@ -1,61 +1,61 @@
 import { useState, useEffect } from 'react';
 
-const BANCO_PREGUNTAS = [
-  { p: "¿La banana de noche engorda?", op: ["Sí, se hace alfajor", "No, es mito", "Solo si es par"], c: 1, ok: "¡Al fin! No engorda de noche. Engorda comer como lima nueva.", mal: "¿La banana tiene reloj? ¡Comela tranquilo!" },
-  { p: "¿El agua con limón quema grasa?", op: ["Sí, es magia", "No, es agua con limón", "Solo si es de limón caro"], c: 1, ok: "¡Exacto! Es agua. No es poción de Harry Potter.", mal: "¡Si quemara grasa todos seríamos flacos tomando limonada!" },
-  { p: "¿Hay que dejar el pan?", op: ["Sí, es el demonio", "No, con moderación", "Solo los lunes"], c: 1, ok: "¡Bien! El problema no es el pan, es comerte la panadería.", mal: "¡El pan no te hizo nada! ¡Deja de culparlo!" },
-  { p: "¿Comer huevo sube el colesterol malísimo?", op: ["Sí, uno por mes nomás", "No, podés comerlo tranquilo", "Solo la clara"], c: 1, ok: "¡Muy bien! El huevo es un super alimento.", mal: "¡Estamos en 2026! ¡El huevo ya fue perdonado hace años!" },
-  { p: "¿La palta engorda mucho?", op: ["Sí, prohibida", "No, es grasa buena", "Solo si es grande"], c: 1, ok: "¡Correcto! Es grasa buena, te hace bien.", mal: "¡No! ¡Es grasa buena! ¡No es lo mismo que una hamburguesa!" },
-  { p: "¿Tomar agua con comida engorda?", op: ["Sí, te infla", "No, es otro mito", "Solo si es con gas"], c: 1, ok: "¡Obvio que no! Tomá agua tranquilo.", mal: "¿Cómo va a engordar el agua? ¡Tiene cero calorías!" },
-  { p: "¿El azúcar moreno es más sano?", op: ["Sí, mucho más", "No, es lo mismo", "Tiene menos calorías"], c: 1, ok: "¡Exacto! Es azúcar igual, solo con otro color.", mal: "¡Es azúcar igual! ¡Te vendieron humo con el color!" },
-  { p: "¿Hay que comer cada 3 horas para acelerar metabolismo?", op: ["Sí, si no se para", "No, es mito", "Solo si tenés hambre"], c: 1, ok: "¡Bien! Comé cuando tenés hambre, no por reloj.", mal: "¡Tu metabolismo no es un Tamagotchi que se apaga!" },
-  { p: "¿La papa engorda?", op: ["Sí, es veneno", "No, si no la fríes", "Solo de noche"], c: 1, ok: "¡Perfecto! La papa hervida o al horno va re bien.", mal: "¡La papa no engorda, engorda la fuente de crema que le pones!" },
-  { p: "¿Los productos light se pueden comer libre?", op: ["Sí, son light", "No, tienen calorías igual", "Sí, pero solo light"], c: 1, ok: "¡Eso! Light no es sin calorías.", mal: "¡Light no significa que podés comerte 10! ¡Tiene calorías igual!" },
-  { p: "¿El jugo de naranja es igual que la fruta?", op: ["Sí, es lo mismo", "No, mejor la fruta entera", "El jugo es mejor"], c: 1, ok: "¡Genio! La fruta entera tiene fibra y te llena más.", mal: "¡No! ¡El jugo es azúcar puro sin fibra! ¡Comé la naranja!" },
-  { p: "¿Saltarse el desayuno engorda?", op: ["Sí, engordás el doble", "No, no pasa nada", "Solo si lo saltás los lunes"], c: 1, ok: "¡Bien! Si no tenés hambre no pasa nada.", mal: "¡No engordás por no desayunar! ¡Deja de sufrir!" },
-  { p: "¿Comer después de entrenar engorda?", op: ["Sí, todo lo que comas", "No, es cuando más necesitas", "Solo proteína"], c: 1, ok: "¡Exacto! Después de entrenar tenés que comer.", mal: "¡Justo después de entrenar tu cuerpo pide comida! ¡Dale de comer!" },
-  { p: "¿La miel es mejor que el azúcar?", op: ["Sí, es natural y no engorda", "No, es azúcar igual", "La miel no tiene calorías"], c: 1, ok: "¡Muy bien! Es rica pero sigue siendo azúcar.", mal: "¡Es azúcar igual! ¡Que sea de abeja no la hace dietética!" },
-  { p: "¿Comer fruta de postre engorda?", op: ["Sí, se hace azúcar", "No, es perfecto", "Solo la banana"], c: 1, ok: "¡Bien ahí! La fruta de postre es lo mejor.", mal: "¿Cómo va a engordar la fruta de postre? ¡Peor es el flan con dulce!" },
+const BANCO = [
+  { p: "¿La banana de noche engorda?", op: ["Sí, se hace alfajor", "No, es mito", "Solo si es par"], c: 1, ok: "¡Al fin una! No engorda de noche. Engorda comer como lima nueva.", mal: "¿La banana tiene reloj? ¡Comela tranquilo, che!" },
+  { p: "¿El agua con limón quema grasa?", op: ["Sí, es magia", "No, es agua con limón", "Solo si es caro"], c: 1, ok: "¡Exacto! Es agua. No es poción de Harry Potter.", mal: "¡Si quemara grasa ya seríamos todos flacos tomando limonada!" },
+  { p: "¿Hay que dejar el pan?", op: ["Sí, es el demonio", "No, con moderación", "Solo los lunes"], c: 1, ok: "¡Bien! El problema no es el pan, es comerte la panadería.", mal: "¡El pan no te hizo nada! ¡Basta de culparlo!" },
+  { p: "¿El huevo hace mal?", op: ["Sí, uno al mes", "No, es super sano", "Solo la clara"], c: 1, ok: "¡Genio! El huevo es proteína pura.", mal: "¡Estamos en 2026! ¡El huevo ya fue perdonado!" },
+  { p: "¿La palta engorda?", op: ["Sí, prohibida", "No, es grasa buena", "Solo si es grande"], c: 1, ok: "¡Bien! Es grasa buena, te hace bien al corazón.", mal: "¡No es lo mismo que una hamburguesa! ¡Es grasa buena!" },
+  { p: "¿El jugo es igual que la fruta?", op: ["Sí, igual", "No, mejor la fruta", "El jugo es mejor"], c: 1, ok: "¡Perfecto! La fruta entera te llena y tiene fibra.", mal: "¡El jugo es azúcar sin fibra! ¡Comete la naranja entera!" },
+  { p: "¿La papa engorda?", op: ["Sí, veneno", "No, si no la fríes", "Solo de noche"], c: 1, ok: "¡Eso! Hervida o al horno va de diez.", mal: "¡No engorda la papa! ¡Engorda la fuente de crema que le pones!" },
+  { p: "¿Lo light es libre?", op: ["Sí, es light", "No, tiene calorías", "Sí, todo lo que quieras"], c: 1, ok: "¡Exacto! Light no es libre.", mal: "¡Light no es que podés comerte 10! ¡Ojo!" },
+  { p: "¿Saltarse desayuno engorda?", op: ["Sí, el doble", "No, no pasa nada", "Solo lunes"], c: 1, ok: "¡Bien! Si no tenés hambre, no pasa nada.", mal: "¡No engordás por no desayunar! ¡Deja de sufrir al pedo!" },
+  { p: "¿La miel es dietética?", op: ["Sí, no engorda", "No, es azúcar igual", "No tiene calorías"], c: 1, ok: "¡Muy bien! Es rica pero es azúcar igual.", mal: "¡Que sea de abeja no la hace dietética! ¡Es azúcar!" },
 ];
 
-function mezclar(array) {
-  const nuevo = [...array];
-  for (let i = nuevo.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [nuevo[i], nuevo[j]] = [nuevo[j], nuevo[i]];
-  }
-  return nuevo;
-}
+function mezclar(a) { return [...a].sort(() => Math.random() - 0.5); }
 
 export default function App() {
-  const [cola, setCola] = useState(() => mezclar(BANCO_PREGUNTAS));
-  const [indice, setIndice] = useState(0);
+  const [cola, setCola] = useState(() => mezclar(BANCO));
+  const [i, setI] = useState(0);
   const [puntos, setPuntos] = useState(0);
   const [feedback, setFeedback] = useState(false);
   const [esCorrecta, setEsCorrecta] = useState(false);
   const [texto, setTexto] = useState("");
+  const [hablando, setHablando] = useState(false);
+  const [enojado, setEnojado] = useState(false);
 
   useEffect(() => {
-    const c = () => window.speechSynthesis.getVoices();
-    c();
-    window.speechSynthesis.onvoiceschanged = c;
+    const cargar = () => window.speechSynthesis.getVoices();
+    cargar();
+    window.speechSynthesis.onvoiceschanged = cargar;
   }, []);
 
-  const hablar = (t, enojado = false) => {
+  const hablar = (t, esEnojado = false) => {
     window.speechSynthesis.cancel();
+    setHablando(true);
+    setEnojado(esEnojado);
     const u = new SpeechSynthesisUtterance(t);
     u.lang = 'es-AR';
-    u.rate = enojado ? 1.0 : 0.88;
-    u.pitch = enojado ? 0.85 : 1.15;
+    u.rate = esEnojado ? 0.95 : 0.88;
+    u.pitch = esEnojado ? 0.7 : 1.25;
     const voces = window.speechSynthesis.getVoices();
-    const vh = voces.find(v => v.name.includes('Google') && v.lang.includes('es')) || voces.find(v => v.lang === 'es-AR') || voces.find(v => v.lang.startsWith('es'));
+    // ESTA ES LA VOZ MÁS HUMANA QUE EXISTE EN EL NAVEGADOR
+    const vh = voces.find(v => v.name === 'Google español de EE. UU.') ||
+               voces.find(v => v.name.includes('Google') && v.lang.includes('es-US')) ||
+               voces.find(v => v.name.includes('Natural') && v.lang.includes('es')) ||
+               voces.find(v => v.name.includes('Sabina')) ||
+               voces.find(v => v.name.includes('Google') && v.lang.includes('es')) ||
+               voces.find(v => v.lang === 'es-AR') ||
+               voces.find(v => v.lang.startsWith('es'));
     if (vh) u.voice = vh;
+    u.onend = () => setHablando(false);
     window.speechSynthesis.speak(u);
   };
 
-  const responder = (i) => {
-    const q = cola[indice];
-    const ok = i === q.c;
+  const responder = (idx) => {
+    const q = cola[i];
+    const ok = idx === q.c;
     setEsCorrecta(ok);
     setFeedback(true);
     if (ok) {
@@ -71,42 +71,75 @@ export default function App() {
 
   const siguiente = () => {
     window.speechSynthesis.cancel();
+    setHablando(false);
     setFeedback(false);
-    if (indice + 1 >= cola.length) {
-      setCola(mezclar(BANCO_PREGUNTAS));
-      setIndice(0);
-      hablar("¡Mezclamos de nuevo! Siguen más preguntas.", false);
-    } else {
-      setIndice(indice + 1);
-    }
+    if (i + 1 >= cola.length) {
+      setCola(mezclar(BANCO));
+      setI(0);
+    } else setI(i + 1);
   };
 
-  const q = cola[indice];
+  const q = cola[i];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#fff0f5', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
-      <div style={{ background: 'white', padding: '30px', borderRadius: '20px', maxWidth: '500px', width: '100%', boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold' }}>
-          <span>🍎 INFINITO {indice + 1}</span>
-          <span style={{ color: puntos < 0 ? 'red' : 'green' }}>Puntos: {puntos}</span>
+    <div style={{ minHeight: '100vh', background: '#fff0f5', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '15px', fontFamily: 'Fredoka, sans-serif' }}>
+      <style>{`
+        @keyframes flotar { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes hablar { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(0.3)} }
+        .verdura { animation: flotar 2.5s ease-in-out infinite; }
+        .boca-hablando { animation: hablar 0.15s infinite; }
+      `}</style>
+
+      <div style={{ background: 'white', padding: '25px', borderRadius: '25px', maxWidth: '420px', width: '100%', boxShadow: '0 15px 35px rgba(0,0,0,0.1)', textAlign: 'center' }}>
+        
+        {/* VERDURAS CON CARA */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginBottom: '10px' }}>
+          {/* BROCOLI */}
+          <div className="verdura" style={{ width: '70px', height: '70px', background: '#4caf50', borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', border: enojado && hablando ? '3px solid red' : '3px solid #388e3c' }}>
+            <div style={{ position: 'absolute', top: '18px', display: 'flex', gap: '12px' }}>
+              <div style={{ width: '8px', height: '8px', background: 'black', borderRadius: '50%' }}></div>
+              <div style={{ width: '8px', height: '8px', background: 'black', borderRadius: '50%' }}></div>
+            </div>
+            <div className={hablando ? 'boca-hablando' : ''} style={{ position: 'absolute', top: '38px', width: enojado ? '22px' : '14px', height: enojado ? '6px' : '10px', background: enojado ? '#b71c1c' : '#3e2723', borderRadius: enojado ? '2px' : '0 0 10px 10px', transformOrigin: 'center' }}></div>
+            <div style={{ position: 'absolute', bottom: '-8px', width: '12px', height: '15px', background: '#8bc34a', borderRadius: '3px' }}></div>
+          </div>
+
+          {/* ZANAHORIA */}
+          <div className="verdura" style={{ width: '50px', height: '70px', background: '#ff9800', borderRadius: '50% 50% 50% 50% / 20% 20% 80% 80%', position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', animationDelay: '0.5s', border: !enojado && hablando ? '3px solid #ff5722' : '3px solid #ef6c00' }}>
+            <div style={{ position: 'absolute', top: '20px', display: 'flex', gap: '10px' }}>
+              <div style={{ width: '6px', height: '6px', background: 'black', borderRadius: '50%' }}></div>
+              <div style={{ width: '6px', height: '6px', background: 'black', borderRadius: '50%' }}></div>
+            </div>
+            <div className={hablando ? 'boca-hablando' : ''} style={{ position: 'absolute', top: '35px', width: '10px', height: '8px', background: '#3e2723', borderRadius: '0 0 10px 10px' }}></div>
+            <div style={{ position: 'absolute', top: '-10px', fontSize: '20px' }}>🌿</div>
+          </div>
         </div>
-        <h2 style={{ textAlign: 'center', marginTop: '20px', minHeight: '60px' }}>{q.p}</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '20px' }}>
-          {q.op.map((op, i) => (
-            <button key={i} onClick={() => !feedback && responder(i)} disabled={feedback}
-              style={{ padding: '12px', borderRadius: '10px', border: '2px solid #ffc2d1', background: feedback ? (i === q.c ? '#d4edda' : '#f8d7da') : 'white', cursor: 'pointer', fontSize: '16px' }}>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontSize: '14px' }}>
+          <span>🥦 INFINITO</span>
+          <span style={{ background: puntos < 0 ? '#ffcdd2' : '#c8e6c9', padding: '4px 10px', borderRadius: '20px', color: puntos < 0 ? '#c62828' : '#2e7d32' }}>⭐ {puntos} pts</span>
+        </div>
+
+        <h2 style={{ marginTop: '15px', color: '#333', minHeight: '55px' }}>{q.p}</h2>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '15px' }}>
+          {q.op.map((op, idx) => (
+            <button key={idx} onClick={() => !feedback && responder(idx)} disabled={feedback}
+              style={{ padding: '13px', borderRadius: '12px', border: '2px solid #ffc2d1', background: feedback ? (idx === q.c ? '#d4edda' : '#f8d7da') : 'white', cursor: 'pointer', fontSize: '15px', fontWeight: '500' }}>
               {op}
             </button>
           ))}
         </div>
+
         {feedback && (
-          <div style={{ marginTop: '20px', background: esCorrecta ? '#e8f5e9' : '#fce4ec', padding: '15px', borderRadius: '10px', textAlign: 'center', border: `2px solid ${esCorrecta ? '#4caf50' : '#ff1744'}` }}>
-            <p style={{ fontWeight: 'bold', color: esCorrecta ? 'green' : '#c62828' }}>{texto}</p>
-            <button onClick={siguiente} style={{ marginTop: '10px', background: esCorrecta ? '#4caf50' : '#ff1744', color: 'white', border: 'none', padding: '12px 25px', borderRadius: '20px', fontWeight: 'bold', cursor: 'pointer' }}>
+          <div style={{ marginTop: '18px', background: esCorrecta ? '#e8f5e9' : '#fce4ec', padding: '14px', borderRadius: '14px', border: `2px solid ${esCorrecta ? '#4caf50' : '#ff1744'}` }}>
+            <p style={{ fontWeight: 'bold', color: esCorrecta ? '#2e7d32' : '#c62828', margin: 0 }}>{texto}</p>
+            <button onClick={siguiente} style={{ marginTop: '12px', background: esCorrecta ? '#4caf50' : '#ff1744', color: 'white', border: 'none', padding: '12px 28px', borderRadius: '25px', fontWeight: 'bold', cursor: 'pointer', fontSize: '15px' }}>
               SIGUIENTE ➡️
             </button>
           </div>
         )}
+        <p style={{ fontSize: '11px', color: '#bbb', marginTop: '12px' }}>Usá Chrome en el celu para voz 100% humana</p>
       </div>
     </div>
   );
