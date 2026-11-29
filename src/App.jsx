@@ -2,54 +2,54 @@ import { useState, useEffect } from 'react'
 
 const BANCO = [
   { q: "¿La banana de noche engorda?", opciones: [
-    {t:"Sí después de las 18", r:"¡¿PERO QUE ESTAS DICIENDO?! ¿La banana mira el reloj y dice uy son las 22 me convierto en grasa? ¡Deja de inventar horarios! ¡MITO!", ok:false},
-    {t:"No, es mito", r:"¡BIEN! ¡EXACTO! ¡Por fin una bien! ¡La banana no tiene reloj pulsera! ¡No engorda de noche!", ok:true},
-    {t:"Solo si está madura", r:"¡No! ¿Ahora la banana tiene detector de manchas? ¡Madure o verde es lo mismo! ¡Mito igual!", ok:false}
+    {t:"Sí después de las 18", r:"¡¿SOS PELOTUDO?! ¿LA BANANA TIENE RELOJ PULSERA AHORA? ¿SE TRANSFORMA EN GRASA DESPUÉS DE LAS 6? ¡NO DIGAS BOLUDECES, IGNORANTE!", ok:false},
+    {t:"No, es mito", r:"¡BIEN CARAJO! ¡AL FIN UNA NEURONA TE FUNCIONÓ! ¡LA BANANA NO TIENE ALARMA, NO ENGORDA DE NOCHE, PELOTUDO QUE APRENDISTE ALGO!", ok:true},
+    {t:"Solo si está madura", r:"¡¿QUE MIERDA DECIS?! ¿AHORA LA BANANA TIENE DETECTOR DE MANCHAS? ¡MADURA O VERDE ES LO MISMO, NO SEAS BURRO!", ok:false}
   ]},
   { q: "Paciente con hipoglucemia, ¿qué le das?", opciones: [
-    {t:"Barra light", r:"¡¿BARRA LIGHT?! ¡El paciente se está desmayando, está sudando frío y vos le das una barra light que tarda 2 horas en subir! ¿QUERES QUE SE MUERA?", ok:false},
-    {t:"Jugo rápido", r:"¡AHORA SI! ¡Jugo rápido! ¡Azúcar que entra ya! ¡Eso es rescate! ¡Muy bien, lo salvaste!", ok:true},
-    {t:"Almendras", r:"¡¿ALMENDRAS?! ¡Almendras tiene grasa y tarda una hora! ¡Necesita azúcar YA, no frutos secos para la tele!", ok:false}
+    {t:"Barra light", r:"¡¿BARRA LIGHT?! ¡¿QUERÉS MATARLO, ASESINO DE PACIENTES?! ¡EL TIPO SE ESTÁ MURIENDO DESMAYADO Y VOS LE DAS UNA BARRA LIGHT QUE TARDA 3 HORAS, INÚTIL!", ok:false},
+    {t:"Jugo rápido", r:"¡AHORA SÍ LA PUTA MADRE! ¡JUGO RÁPIDO! ¡AZÚCAR AL TOQUE! ¡LO SALVASTE, POR FIN NO SOS UN INÚTIL DE MIERDA!", ok:true},
+    {t:"Almendras", r:"¡¿ALMENDRAS?! ¡¿SOS BOLUDO?! ¡ALMENDRAS TIENE GRASA, TARDA UNA HORA! ¡NECESITA AZÚCAR YA, NO FRUTOS SECOS PARA INSTAGRAM, IDIOTA!", ok:false}
   ]},
   { q: "Pota alto, ¿qué le sacás?", opciones: [
-    {t:"Banana, palta, tomate", r:"¡BIEN! ¡Exacto! ¡Eso es una bomba de potasio! ¡Se lo sacás y le salvás el corazón!", ok:true},
-    {t:"Manzana y arroz", r:"¡¿MANZANA Y ARROZ?! ¡Pero si eso casi no tiene potasio! ¡No le hace ni cosquillas sacarle eso! ¡Tenés que sacarle banana, palta y tomate!", ok:false},
-    {t:"Pollo sin sal", r:"¡¿POLLO SIN SAL?! ¡Pollo sin sal no tiene potasio alto! ¡Le estás sacando lo que no es! ¡El veneno es banana, palta y tomate!", ok:false}
+    {t:"Banana, palta, tomate", r:"¡BIEN, PELOTUDO! ¡POR FIN! ¡BANANA, PALTA Y TOMATE AFUERA! ¡ES UNA BOMBA DE POTASIO QUE LE VA A PARAR EL CORAZÓN, LO SALVASTE!", ok:true},
+    {t:"Manzana y arroz", r:"¡¿MANZANA Y ARROZ?! ¡¿SOS TARADO?! ¡ESO NO TIENE UNA MIERDA DE POTASIO! ¡NO LE SACÁS NADA, BURRO! ¡ES BANANA, PALTA Y TOMATE, ANIMAL!", ok:false},
+    {t:"Pollo sin sal", r:"¡¿POLLO SIN SAL?! ¡¿DE DONDE SACASTE ESO, IMBÉCIL?! ¡POLLO NO TIENE POTASIO ALTO! ¡LE ESTÁS SACANDO CUALQUIER VERDURA, INÚTIL!", ok:false}
   ]},
   { q: "Anemia, ¿con qué das hierro?", opciones: [
-    {t:"Té", r:"¡¿CON TÉ?! ¡CON TÉ NO! ¡El té tiene taninos y le bloquea TODO el hierro! ¿Querés que siga anémico toda la vida? ¡NO!", ok:false},
-    {t:"Jugo con vitamina C", r:"¡ESO! ¡Con juguito con vitamina C! ¡Así sí se absorbe! ¡Sos una genia! ¡Por fin!", ok:true},
-    {t:"Café con leche", r:"¡¿CAFÉ CON LECHE?! ¡Con café con leche NO! ¡Café y leche le tapan todo el hierro! ¡Tiene que ser con vitamina C, no con café!", ok:false}
+    {t:"Té", r:"¡¿CON TÉ?! ¡¿SOS ESTÚPIDO?! ¡EL TÉ TIENE TANINOS Y LE BLOQUEA TODO EL HIERRO! ¿QUERÉS QUE SIGA ANÉMICO HASTA MORIRSE, PELOTUDO?", ok:false},
+    {t:"Jugo con vitamina C", r:"¡ESO CARAJO! ¡CON VITAMINA C! ¡ASÍ SÍ SE ABSORBE, NO COMO LA MIERDA QUE HACÍAS ANTES! ¡BIEN, NO SOS TAN BURRO!", ok:true},
+    {t:"Café con leche", r:"¡¿CAFÉ CON LECHE?! ¡¿SOS IDIOTA?! ¡CAFÉ Y LECHE LE TAPAN TODO EL HIERRO! ¡NO ABSORBE UNA MIERDA! ¡CON VITAMINA C, ANIMAL!", ok:false}
   ]},
   { q: "¿Dónde se absorbe la proteína?", opciones: [
-    {t:"Estómago", r:"¡No! ¡En el estómago empieza pero no se absorbe ahí! ¡No se queda a vivir ahí!", ok:false},
-    {t:"Intestino delgado", r:"¡BIEN! ¡En el intestino delgado! ¡Ahí se absorbe! ¡Viste que sabes cuando querés!", ok:true},
-    {t:"Directo en el bíceps", r:"¡Ojalá fuera directo al bíceps! ¡Me como un bife y soy Hulk! ¡Lamentablemente no! ¡Es en el intestino!", ok:false}
+    {t:"Estómago", r:"¡NO, BURRO! ¡EN EL ESTÓMAGO EMPIEZA PERO NO SE ABSORBE AHÍ! ¡NO SE QUEDA A VIVIR AHÍ, IGNORANTE!", ok:false},
+    {t:"Intestino delgado", r:"¡BIEN, POR FIN! ¡INTESTINO DELGADO! ¡AHÍ SE ABSORBE, NO ERA TAN DIFÍCIL, PELOTUDO!", ok:true},
+    {t:"Directo en el bíceps", r:"¡OJALÁ FUERA DIRECTO AL BÍCEPS, FORRO! ¡ME COMO UN BIFE Y SOY HULK! ¡NO FUNCIONA ASÍ, IDIOTA! ¡ES EN EL INTESTINO!", ok:false}
   ]},
   { q: "¿Cuánta proteína por día?", opciones: [
-    {t:"0.8 a 1g x kg", r:"¡EXACTO! ¡0.8 a 1! ¡Poquito, suficiente y bien! ¡Bien ahí!", ok:true},
-    {t:"3g x kg", r:"¡¿3 GRAMOS POR KILO?! ¡Pero qué le querés hacer! ¡Que orine proteína por todos lados!", ok:false},
-    {t:"5g x kg", r:"¡¿5 GRAMOS POR KILO?! ¿Querés que le exploten los riñones? ¡Me desmayo! ¡No!", ok:false}
+    {t:"0.8 a 1g x kg", r:"¡EXACTO, LA PUTA MADRE! ¡0.8 A 1! ¡NO 10 KILOS, PELOTUDO! ¡ASÍ SE HACE, BIEN!", ok:true},
+    {t:"3g x kg", r:"¡¿3 GRAMOS POR KILO?! ¡¿QUERÉS QUE ORINE PROTEÍNA Y LE EXPLOTEN LOS RIÑONES, ANIMAL?! ¡SOS UN BURRO!", ok:false},
+    {t:"5g x kg", r:"¡¿5 GRAMOS?! ¡¿SOS UN ASESINO?! ¡¿QUERÉS QUE LE EXPLOTEN LOS RIÑONES AL PACIENTE, HIJO DE PUTA?! ¡NO!", ok:false}
   ]},
   { q: "Diarrea aguda, ¿qué le das?", opciones: [
-    {t:"Leche entera", r:"¡¿LECHE ENTERA CON DIARREA?! ¡No! ¡Le va a dar más diarrea todavía! ¡Pobre!", ok:false},
-    {t:"Arroz, manzana, tostada", r:"¡BIEN! ¡Arroz, manzanita y tostada! ¡Astringente! ¡Lo seca! ¡Muy bien!", ok:true},
-    {t:"Ensalada cruda con mucho aceite", r:"¡¿ENSALADA CRUDA CON DIARREA?! ¡No! ¡Le cae como bomba! ¡Con diarrea no!", ok:false}
+    {t:"Leche entera", r:"¡¿LECHE ENTERA CON DIARREA?! ¡¿SOS SADICO?! ¡LE VA A DAR MÁS DIARREA TODAVÍA, VA A CAGAR HASTA EL ALMA, PELOTUDO!", ok:false},
+    {t:"Arroz, manzana, tostada", r:"¡BIEN CARAJO! ¡ARROZ, MANZANA Y TOSTADA! ¡ASTRINGENTE! ¡LO SECA! ¡POR FIN HACES ALGO BIEN, INÚTIL!", ok:true},
+    {t:"Ensalada cruda con mucho aceite", r:"¡¿ENSALADA CRUDA CON DIARREA?! ¡¿SOS PELOTUDO?! ¡LE CAE COMO UNA BOMBA! ¡LO MATÁS, IDIOTA!", ok:false}
   ]},
   { q: "Hipertenso, ¿qué limitás?", opciones: [
-    {t:"Sodio y ultraprocesados", r:"¡BIEN! ¡Sal y ultraprocesados afuera! ¡Eso le sube la presión a las nubes!", ok:true},
-    {t:"Solo azúcar", r:"¡¿Solo azúcar?! ¡El azúcar no es el problema principal acá! ¡Es la sal! ¡Fijate!", ok:false},
-    {t:"Solo agua", r:"¡¿Solo agua le sacás?! ¡Agua puede tomar! ¡Lo que no puede es comer 3kg de sal!", ok:false}
+    {t:"Sodio y ultraprocesados", r:"¡BIEN, LA CONCHA DE TU MADRE! ¡SAL Y ULTRAPROCESADOS AFUERA! ¡ESO LE SUBE LA PRESIÓN A 300, POR FIN ENTENDISTE!", ok:true},
+    {t:"Solo azúcar", r:"¡¿SOLO AZÚCAR?! ¡¿SOS TARADO?! ¡EL PROBLEMA ES LA SAL, NO EL AZÚCAR, BURRO DE MIERDA! ¡FÍJATE!", ok:false},
+    {t:"Solo agua", r:"¡¿SOLO AGUA?! ¡¿QUE MIERDA DECÍS?! ¡AGUA PUEDE TOMAR! ¡LO QUE NO PUEDE ES COMERSE 3 KILOS DE SAL, IMBÉCIL!", ok:false}
   ]},
   { q: "Vegano, ¿qué le falta seguro?", opciones: [
-    {t:"B12", r:"¡BIEN! ¡B12 sí o sí! ¡No está en plantas! ¡Si no suplementa se cae a pedazos!", ok:true},
-    {t:"Vitamina C", r:"¡¿Vitamina C?! ¡Vitamina C tienen de sobra! ¡Se comen 5 kilos de fruta por día!", ok:false},
-    {t:"Fibra", r:"¡¿Fibra?! ¡Fibra les sobra! ¡Comen solo plantas! ¡Lo que les falta es B12!", ok:false}
+    {t:"B12", r:"¡BIEN, BOLUDO! ¡B12 SÍ O SÍ! ¡NO ESTÁ EN PLANTAS! ¡SI NO SUPLEMENTA SE MUERE A LA MIERDA, POR FIN LA PEGASTE!", ok:true},
+    {t:"Vitamina C", r:"¡¿VITAMINA C?! ¡¿SOS IDIOTA?! ¡VITAMINA C TIENEN DE SOBRA, SE COMEN 5 KILOS DE FRUTA, BURRO!", ok:false},
+    {t:"Fibra", r:"¡¿FIBRA?! ¡¿SOS PELOTUDO?! ¡FIBRA LES SOBRA, COMEN SOLO PASTO! ¡LO QUE LES FALTA ES B12, ANIMAL!", ok:false}
   ]},
   { q: "¿Qué sacia más?", opciones: [
-    {t:"Proteína + fibra", r:"¡BIEN! ¡Proteína y fibra! ¡Eso te deja lleno 4 horas! ¡Lo otro te deja con hambre!", ok:true},
-    {t:"Solo jugo", r:"¡¿Solo jugo?! ¡Solo jugo te da hambre a los 20 minutos! ¡No sacia nada!", ok:false},
-    {t:"Galletitas light", r:"¡¿Galletitas light?! ¡Esas te dan hambre a los 10 minutos! ¡Puro aire!", ok:false}
+    {t:"Proteína + fibra", r:"¡BIEN, LA PUTA QUE TE PARIÓ! ¡PROTEÍNA Y FIBRA! ¡ESO TE DEJA LLENO! ¡LO OTRO ES PURA MIERDA QUE DA HAMBRE!", ok:true},
+    {t:"Solo jugo", r:"¡¿SOLO JUGO?! ¡¿SOS BOLUDO?! ¡SOLO JUGO TE DA HAMBRE A LOS 5 MINUTOS! ¡NO SACIA UNA MIERDA!", ok:false},
+    {t:"Galletitas light", r:"¡¿GALLETITAS LIGHT?! ¡¿SOS PELOTUDO?! ¡ESAS SON PURO AIRE, TE DAN HAMBRE AL TOQUE! ¡PURA MIERDA LIGHT!", ok:false}
   ]},
 ]
 
@@ -101,7 +101,7 @@ export default function App(){
           </div>
           <div style={{background:'#fff1f2', border:'2px dashed #fda4af', borderRadius:16, padding:12, marginTop:16, textAlign:'left'}}>
             <b style={{color:'#e11d48', fontSize:13}}>⚠️ NO ES PARA SENSIBLES</b>
-            <p style={{margin:'6px 0 0 0', fontSize:13, lineHeight:1.3, fontWeight:600}}>Si te ofendés fácil, andá a otro lado. Acá el brócoli te grita si la cagás y el tomatito te aplaude si la pegás.</p>
+            <p style={{margin:'6px 0 0 0', fontSize:13, lineHeight:1.3, fontWeight:600}}>Si te ofendés fácil, andá a otro lado. Acá el brócoli te caga a puteadas si la cagás y el tomatito te aplaude si la pegás.</p>
           </div>
           <button onClick={()=>setInicio(false)} style={{width:'100%', marginTop:16, padding:14, borderRadius:16, border:'none', background:'#111827', color:'white', fontWeight:800, cursor:'pointer'}}>EMPEZAR JUEGO →</button>
         </div>
