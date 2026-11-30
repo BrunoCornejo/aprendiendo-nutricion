@@ -6,50 +6,106 @@ const BANCO = [
     {t:"No, es mito", r:"¡BIEN CARAJO! ¡AL FIN UNA NEURONA TE FUNCIONÓ! ¡LA BANANA NO TIENE ALARMA, NO ENGORDA DE NOCHE, PELOTUDO QUE APRENDISTE ALGO!", ok:true},
     {t:"Solo si está madura", r:"¡¿QUE MIERDA DECIS?! ¿AHORA LA BANANA TIENE DETECTOR DE MANCHAS? ¡MADURA O VERDE ES LO MISMO, NO SEAS BURRO!", ok:false}
   ]},
-  { q: "Paciente con hipoglucemia, ¿qué le das?", opciones: [
-    {t:"Barra light", r:"¡¿BARRA LIGHT?! ¡¿QUERÉS MATARLO, ASESINO DE PACIENTES?! ¡EL TIPO SE ESTÁ MURIENDO DESMAYADO Y VOS LE DAS UNA BARRA LIGHT QUE TARDA 3 HORAS, INÚTIL!", ok:false},
-    {t:"Jugo rápido", r:"¡AHORA SÍ LA PUTA MADRE! ¡JUGO RÁPIDO! ¡AZÚCAR AL TOQUE! ¡LO SALVASTE, POR FIN NO SOS UN INÚTIL DE MIERDA!", ok:true},
-    {t:"Almendras", r:"¡¿ALMENDRAS?! ¡¿SOS BOLUDO?! ¡ALMENDRAS TIENE GRASA, TARDA UNA HORA! ¡NECESITA AZÚCAR YA, NO FRUTOS SECOS PARA INSTAGRAM, IDIOTA!", ok:false}
+  { q: "¿La keto quema grasa por magia?", opciones: [
+    {t:"Sí, es mágica", r:"¡¿MÁGICA?! ¡¿SOS HARRY POTTER AHORA?! ¡KETO NO TIENE VARITA, PELOTUDO! ¡BAJÁS PORQUE COMÉS MENOS, NO POR MAGIA!", ok:false},
+    {t:"No, bajas por déficit", r:"¡BIEN LA CONCHA DE TU MADRE! ¡POR FIN! ¡KETO SIRVE PORQUE TE SACA EL HAMBRE Y COMÉS MENOS, NO PORQUE LA PALTA SEA MÁGICA, GENIO!", ok:true},
+    {t:"Solo si comes panceta", r:"¡¿SOLO PANCETA?! ¡¿TE CREÉS QUE LA PANCETA ES QUEMA GRASA?! ¡SOS UN BURRO, LA PANCETA TIENE 500 CALORÍAS, IDIOTA!", ok:false}
   ]},
-  { q: "Pota alto, ¿qué le sacás?", opciones: [
-    {t:"Banana, palta, tomate", r:"¡BIEN, PELOTUDO! ¡POR FIN! ¡BANANA, PALTA Y TOMATE AFUERA! ¡ES UNA BOMBA DE POTASIO QUE LE VA A PARAR EL CORAZÓN, LO SALVASTE!", ok:true},
-    {t:"Manzana y arroz", r:"¡¿MANZANA Y ARROZ?! ¡¿SOS TARADO?! ¡ESO NO TIENE UNA MIERDA DE POTASIO! ¡NO LE SACÁS NADA, BURRO! ¡ES BANANA, PALTA Y TOMATE, ANIMAL!", ok:false},
-    {t:"Pollo sin sal", r:"¡¿POLLO SIN SAL?! ¡¿DE DONDE SACASTE ESO, IMBÉCIL?! ¡POLLO NO TIENE POTASIO ALTO! ¡LE ESTÁS SACANDO CUALQUIER VERDURA, INÚTIL!", ok:false}
+  { q: "¿Cuánta proteína si entrenás?", opciones: [
+    {t:"0.8g x kg si no entrenás", r:"¡¿0.8?! ¡ESO ES PARA TU ABUELA QUE MIRA LA NOVELA, NO PARA VOS QUE ENTRENÁS! ¡TE VA A FALTAR PROTEÍNA, BURRO!", ok:false},
+    {t:"1.6 a 2.2g x kg", r:"¡EXACTO, LA PUTA MADRE! ¡1.6 A 2.2! ¡NO 10 KILOS, PELOTUDO! ¡ASÍ SE HACE, BIEN! ¡POR FIN NO SOS UN INÚTIL!", ok:true},
+    {t:"5g x kg", r:"¡¿5 GRAMOS?! ¡¿QUERÉS QUE ORINES PROTEÍNA Y TE EXPLOTEN LOS RIÑONES, ASESINO?! ¡NO SEAS ANIMAL!", ok:false}
   ]},
-  { q: "Anemia, ¿con qué das hierro?", opciones: [
-    {t:"Té", r:"¡¿CON TÉ?! ¡¿SOS ESTÚPIDO?! ¡EL TÉ TIENE TANINOS Y LE BLOQUEA TODO EL HIERRO! ¿QUERÉS QUE SIGA ANÉMICO HASTA MORIRSE, PELOTUDO?", ok:false},
-    {t:"Jugo con vitamina C", r:"¡ESO CARAJO! ¡CON VITAMINA C! ¡ASÍ SÍ SE ABSORBE, NO COMO LA MIERDA QUE HACÍAS ANTES! ¡BIEN, NO SOS TAN BURRO!", ok:true},
-    {t:"Café con leche", r:"¡¿CAFÉ CON LECHE?! ¡¿SOS IDIOTA?! ¡CAFÉ Y LECHE LE TAPAN TODO EL HIERRO! ¡NO ABSORBE UNA MIERDA! ¡CON VITAMINA C, ANIMAL!", ok:false}
+  { q: "¿El ayuno te acelera el metabolismo x10?", opciones: [
+    {t:"Sí, es turbo", r:"¡¿TURBO?! ¡¿SOS UN AUTO AHORA?! ¡EL AYUNO NO ES TURBO, PELOTUDO! ¡NO TE ACELERA NADA, SOLO TE HACE COMER MENOS!", ok:false},
+    {t:"No, solo ayuda a comer menos", r:"¡BIEN CARAJO! ¡POR FIN! ¡EL AYUNO ES UNA HERRAMIENTA PARA NO VIVIR PICOTEANDO! ¡NO QUEMA GRASA SOLO, GENIO!", ok:true},
+    {t:"Te deja sin músculo en 2hs", r:"¡¿EN 2 HORAS?! ¡¿SOS DE GELATINA?! ¡NO PERDÉS MÚSCULO POR NO COMER 16 HORAS, EXAGERADO DE MIERDA!", ok:false}
   ]},
-  { q: "¿Dónde se absorbe la proteína?", opciones: [
-    {t:"Estómago", r:"¡NO, BURRO! ¡EN EL ESTÓMAGO EMPIEZA PERO NO SE ABSORBE AHÍ! ¡NO SE QUEDA A VIVIR AHÍ, IGNORANTE!", ok:false},
-    {t:"Intestino delgado", r:"¡BIEN, POR FIN! ¡INTESTINO DELGADO! ¡AHÍ SE ABSORBE, NO ERA TAN DIFÍCIL, PELOTUDO!", ok:true},
-    {t:"Directo en el bíceps", r:"¡OJALÁ FUERA DIRECTO AL BÍCEPS, FORRO! ¡ME COMO UN BIFE Y SOY HULK! ¡NO FUNCIONA ASÍ, IDIOTA! ¡ES EN EL INTESTINO!", ok:false}
+  { q: "¿Déficit para bajar de peso?", opciones: [
+    {t:"-1000 kcal, a sufrir", r:"¡¿-1000?! ¡¿QUERÉS MORIRTE DE HAMBRE Y REBOTAR PEOR QUE UNA PELOTA, PELOTUDO?! ¡ASÍ PERDÉS MÚSCULO, NO GRASA, BURRO!", ok:false},
+    {t:"-300 a -500 kcal", r:"¡ESO CARAJO! ¡-300 A -500! ¡ASÍ BAJÁS SIN MORIRTE Y SIN REBOTE! ¡POR FIN PENSÁS, NO SOS TAN BURRO!", ok:true},
+    {t:"Comer aire", r:"¡¿AIRE?! ¡¿SOS PLANTA AHORA?! ¡HACÉS FOTOSÍNTESIS, IDIOTA?! ¡COMÉ COMO LA GENTE, ANIMAL!", ok:false}
   ]},
-  { q: "¿Cuánta proteína por día?", opciones: [
-    {t:"0.8 a 1g x kg", r:"¡EXACTO, LA PUTA MADRE! ¡0.8 A 1! ¡NO 10 KILOS, PELOTUDO! ¡ASÍ SE HACE, BIEN!", ok:true},
-    {t:"3g x kg", r:"¡¿3 GRAMOS POR KILO?! ¡¿QUERÉS QUE ORINE PROTEÍNA Y LE EXPLOTEN LOS RIÑONES, ANIMAL?! ¡SOS UN BURRO!", ok:false},
-    {t:"5g x kg", r:"¡¿5 GRAMOS?! ¡¿SOS UN ASESINO?! ¡¿QUERÉS QUE LE EXPLOTEN LOS RIÑONES AL PACIENTE, HIJO DE PUTA?! ¡NO!", ok:false}
+  { q: "¿La fruta engorda por el azúcar?", opciones: [
+    {t:"Sí, es igual que una gaseosa", r:"¡¿IGUAL QUE UNA GASEOSA?! ¡¿SOS PELOTUDO?! ¡UNA MANZANA NO ES UNA COCA, TIENE FIBRA Y TE LLENA! ¡NO SEAS BURRO!", ok:false},
+    {t:"No, nadie engordó por fruta", r:"¡BIEN, LA PUTA QUE TE PARIÓ! ¡NADIE SE HIZO OBESO POR COMER MANZANAS! ¡DEJÁ DE TENERLE MIEDO A LA FRUTA, IGNORANTE!", ok:true},
+    {t:"Solo de noche engorda", r:"¡¿DE NOCHE OTRA VEZ?! ¡¿LA FRUTA TIENE HORARIO?! ¡NO, PELOTUDO! ¡DE NOCHE NI DE DÍA ENGORDA POR SÍ SOLA!", ok:false}
   ]},
-  { q: "Diarrea aguda, ¿qué le das?", opciones: [
-    {t:"Leche entera", r:"¡¿LECHE ENTERA CON DIARREA?! ¡¿SOS SADICO?! ¡LE VA A DAR MÁS DIARREA TODAVÍA, VA A CAGAR HASTA EL ALMA, PELOTUDO!", ok:false},
-    {t:"Arroz, manzana, tostada", r:"¡BIEN CARAJO! ¡ARROZ, MANZANA Y TOSTADA! ¡ASTRINGENTE! ¡LO SECA! ¡POR FIN HACES ALGO BIEN, INÚTIL!", ok:true},
-    {t:"Ensalada cruda con mucho aceite", r:"¡¿ENSALADA CRUDA CON DIARREA?! ¡¿SOS PELOTUDO?! ¡LE CAE COMO UNA BOMBA! ¡LO MATÁS, IDIOTA!", ok:false}
+  { q: "¿Carbohidratos de noche engordan más?", opciones: [
+    {t:"Sí, se hacen grasa directo", r:"¡¿SE HACEN GRASA?! ¡¿TU CUERPO TIENE RELOJ Y A LAS 22HS DICE 'A GRASA TODO'?! ¡NO DIGAS BOLUDECES, IGNORANTE!", ok:false},
+    {t:"No, tu cuerpo no tiene reloj", r:"¡BIEN CARAJO! ¡TU CUERPO NO TIENE RELOJ! ¡ENGORDÁS SI TE PASÁS DE CALORÍAS, NO POR COMER A LAS 22HS, GENIO!", ok:true},
+    {t:"Solo si es pan", r:"¡¿SOLO PAN?! ¡¿EL PAN TIENE ALARMA?! ¡NO, BURRO! ¡PAN, ARROZ O PAPA ES LO MISMO, ES EL TOTAL DEL DÍA!", ok:false}
   ]},
-  { q: "Hipertenso, ¿qué limitás?", opciones: [
-    {t:"Sodio y ultraprocesados", r:"¡BIEN, LA CONCHA DE TU MADRE! ¡SAL Y ULTRAPROCESADOS AFUERA! ¡ESO LE SUBE LA PRESIÓN A 300, POR FIN ENTENDISTE!", ok:true},
-    {t:"Solo azúcar", r:"¡¿SOLO AZÚCAR?! ¡¿SOS TARADO?! ¡EL PROBLEMA ES LA SAL, NO EL AZÚCAR, BURRO DE MIERDA! ¡FÍJATE!", ok:false},
-    {t:"Solo agua", r:"¡¿SOLO AGUA?! ¡¿QUE MIERDA DECÍS?! ¡AGUA PUEDE TOMAR! ¡LO QUE NO PUEDE ES COMERSE 3 KILOS DE SAL, IMBÉCIL!", ok:false}
+  { q: "¿La proteína te rompe los riñones si estás sano?", opciones: [
+    {t:"Sí, te destruye", r:"¡¿TE DESTRUYE?! ¡¿SOS DE PAPEL?! ¡SI ESTÁS SANO 2.2G NO TE HACE NADA! ¡ESO ES MITO DE TU TÍA, PELOTUDO!", ok:false},
+    {t:"No, en gente sana no", r:"¡EXACTO! ¡EN GENTE SANA NO PASA NADA! ¡DEJÁ DE REPETIR MITOS DE FACEBOOK, BURRO QUE APRENDISTE ALGO!", ok:true},
+    {t:"Solo la whey hace mal", r:"¡¿SOLO LA WHEY?! ¡¿LA WHEY ES VENENO Y EL BIFE NO?! ¡SON LO MISMO, PROTEÍNA, IGNORANTE! ¡NO SEAS BURRO!", ok:false}
   ]},
-  { q: "Vegano, ¿qué le falta seguro?", opciones: [
-    {t:"B12", r:"¡BIEN, BOLUDO! ¡B12 SÍ O SÍ! ¡NO ESTÁ EN PLANTAS! ¡SI NO SUPLEMENTA SE MUERE A LA MIERDA, POR FIN LA PEGASTE!", ok:true},
-    {t:"Vitamina C", r:"¡¿VITAMINA C?! ¡¿SOS IDIOTA?! ¡VITAMINA C TIENEN DE SOBRA, SE COMEN 5 KILOS DE FRUTA, BURRO!", ok:false},
-    {t:"Fibra", r:"¡¿FIBRA?! ¡¿SOS PELOTUDO?! ¡FIBRA LES SOBRA, COMEN SOLO PASTO! ¡LO QUE LES FALTA ES B12, ANIMAL!", ok:false}
+  { q: "¿Necesitás 6 comidas para acelerar metabolismo?", opciones: [
+    {t:"Sí, cada 2 horas", r:"¡¿CADA 2 HORAS?! ¡¿SOS UN BEBÉ?! ¡TU METABOLISMO NO ES UN FOGÓN QUE SE APAGA, PELOTUDO! ¡COMÉ 3-4 VECES BIEN Y LISTO!", ok:false},
+    {t:"No, importa el total del día", r:"¡BIEN, POR FIN! ¡IMPORTA EL TOTAL DEL DÍA, NO CUÁNTAS VECES COMÉS! ¡NO ERA TAN DIFÍCIL, ANIMAL!", ok:true},
+    {t:"Si no comes catabolizás", r:"¡¿CATABOLIZÁS?! ¡¿EN 3 HORAS?! ¡NO SOS DE AZÚCAR, NO TE DERRETÍS! ¡NO PERDÉS MÚSCULO POR ESTAR 4HS SIN COMER, EXAGERADO!", ok:false}
   ]},
-  { q: "¿Qué sacia más?", opciones: [
-    {t:"Proteína + fibra", r:"¡BIEN, LA PUTA QUE TE PARIÓ! ¡PROTEÍNA Y FIBRA! ¡ESO TE DEJA LLENO! ¡LO OTRO ES PURA MIERDA QUE DA HAMBRE!", ok:true},
-    {t:"Solo jugo", r:"¡¿SOLO JUGO?! ¡¿SOS BOLUDO?! ¡SOLO JUGO TE DA HAMBRE A LOS 5 MINUTOS! ¡NO SACIA UNA MIERDA!", ok:false},
-    {t:"Galletitas light", r:"¡¿GALLETITAS LIGHT?! ¡¿SOS PELOTUDO?! ¡ESAS SON PURO AIRE, TE DAN HAMBRE AL TOQUE! ¡PURA MIERDA LIGHT!", ok:false}
+  { q: "¿Agua con limón en ayunas quema grasa?", opciones: [
+    {t:"Sí, derrite todo", r:"¡¿DERRITE?! ¡¿SOS UNA VELA?! ¡ES AGUA CON GUSTO A LIMÓN, PELOTUDO! ¡NO HAY BEBIDA QUE QUEME GRASA, IGNORANTE!", ok:false},
+    {t:"No, es agua con limón", r:"¡BIEN CARAJO! ¡ES AGUA CON GUSTO A LIMÓN! ¡TE HIDRATA, NO TE DERRITE! ¡POR FIN UNA NEURONA!", ok:true},
+    {t:"Solo si es tibia", r:"¡¿TIBIA?! ¡¿AHORA LA TEMPERATURA QUEMA GRASA?! ¡NO, BURRO! ¡FRÍA, TIBIA O CALIENTE ES AGUA IGUAL!", ok:false}
+  ]},
+  // === TODO SUPLEMENTOS - NUEVO ===
+  { q: "¿Creatina: te hincha como globo?", opciones: [
+    {t:"Sí, te pone gordo", r:"¡¿GORDO?! ¡¿SOS PELOTUDO?! ¡TE RETIENE AGUA ADENTRO DEL MÚSCULO, NO EN LA PANZA! ¡TE VES MÁS GRANDE, NO GORDO, BURRO!", ok:false},
+    {t:"No, es intracelular, te ves más grande", r:"¡BIEN, LA CONCHA DE TU MADRE! ¡INTRACELULAR! ¡TE DA MÁS FUERZA Y VOLUMEN! ¡NO ES RETENCIÓN DE TOBILLOS, GENIO!", ok:true},
+    {t:"Es esteroide", r:"¡¿ESTEROIDE?! ¡¿SOS TARADO?! ¡CREATINA ES LO MÁS ESTUDIADO DEL MUNDO Y ES NATURAL! ¡NO ES ESTEROIDE, IGNORANTE!", ok:false}
+  ]},
+  { q: "¿Whey protein: es obligatoria?", opciones: [
+    {t:"Sí, sin whey no crecés", r:"¡¿OBLIGATORIA?! ¡¿SOS COMISIONISTA DE WHEY?! ¡ES POLVO DE LECHE, PELOTUDO! ¡SI LLEGÁS A TU PROTEÍNA CON COMIDA NO LA NECESITÁS, BURRO!", ok:false},
+    {t:"No, es solo comida en polvo", r:"¡BIEN CARAJO! ¡ES COMIDA EN POLVO! ¡TE SALVA SI NO LLEGÁS, NO ES MÁGICA! ¡POR FIN ENTENDISTE, NO SOS TAN INÚTIL!", ok:true},
+    {t:"Solo si sos vegano", r:"¡¿SOLO VEGANO?! ¡¿EL CARNÍVORO NO PUEDE?! ¡CUALQUIERA LA PUEDE USAR, ES PROTEÍNA DE LECHE, ANIMAL! ¡NO ES EXCLUSIVA!", ok:false}
+  ]},
+  { q: "¿BCAA sirven si ya tomás whey?", opciones: [
+    {t:"Sí, son clave", r:"¡¿CLAVE?! ¡¿SOS MILLONARIO?! ¡SI YA TOMÁS WHEY O COMÉS BIEN, LOS BCAA SON PLATA TIRADA! ¡LA WHEY YA TIENE BCAA, PELOTUDO!", ok:false},
+    {t:"No, es plata tirada", r:"¡BIEN, POR FIN! ¡SI COMÉS PROTEÍNA BIEN, LOS BCAA NO SIRVEN PARA UNA MIERDA! ¡NO GASTES AL PEDO, GENIO!", ok:true},
+    {t:"Solo intra entreno", r:"¡¿INTRA?! ¡¿TE CREÉS PRO?! ¡INTRA ENTREN0 NO TE VA A SALVAR SI COMÉS COMO EL ORTO TODO EL DÍA, BURRO!", ok:false}
+  ]},
+  { q: "¿L-carnitina quema grasa?", opciones: [
+    {t:"Sí, derrite grasa", r:"¡¿DERRITE?! ¡¿SOS MICROONDAS?! ¡L-CARNITINA NO QUEMA UNA MIERDA SI NO HAY DÉFICIT! ¡ES VERSO PARA VENDERTE, PELOTUDO!", ok:false},
+    {t:"No, sin déficit no sirve", r:"¡EXACTO! ¡SIN DÉFICIT NO QUEMA NADA! ¡NO GASTES 10 LUCAS EN UNA MIERDA QUE NO HACE NADA, GENIO!", ok:true},
+    {t:"Solo en ayunas", r:"¡¿EN AYUNAS?! ¡¿AHORA LA CARNITINA TIENE RELOJ?! ¡NO, BURRO! ¡EN AYUNAS O NO, SIN DÉFICIT NO SIRVE!", ok:false}
+  ]},
+  { q: "¿Pre-entreno te da músculos?", opciones: [
+    {t:"Sí, te pone gigante", r:"¡¿GIGANTE?! ¡¿SOS PELOTUDO?! ¡EL PRE ES CAFEÍNA CON COLORANTE! ¡TE DA ENERGÍA, NO MÚSCULOS! ¡MÚSCULOS CON COMIDA Y PESAS, BURRO!", ok:false},
+    {t:"No, solo te da energía", r:"¡BIEN, LA PUTA MADRE! ¡SOLO ENERGÍA Y ENFOQUE! ¡NO TE HACE CRECER SOLO, GENIO! ¡TENÉS QUE ENTRENAR!", ok:true},
+    {t:"Si no tomás no rendís", r:"¡¿NO RENDÍS?! ¡¿SOS DEPENDIENTE?! ¡SI NO PODÉS ENTRENAR SIN PRE, TENÉS UN PROBLEMA, ADICTO DE MIERDA!", ok:false}
+  ]},
+  { q: "¿Glutamina para no enfermarte?", opciones: [
+    {t:"Sí, clave para inmunidad", r:"¡¿CLAVE?! ¡¿SOS MÉDICO AHORA?! ¡SI COMÉS BIEN NO NECESITÁS GLUTAMINA, PELOTUDO! ¡ES AL PEDO PARA EL 99% DE LA GENTE!", ok:false},
+    {t:"No, si comes bien no sirve", r:"¡BIEN CARAJO! ¡SI COMÉS PROTEÍNA SUFICIENTE YA TENÉS GLUTAMINA DE SOBRA! ¡NO TIRES PLATA, BURRO QUE APRENDISTE!", ok:true},
+    {t:"Solo veganos", r:"¡¿SOLO VEGANOS?! ¡¿LA GLUTAMINA TIENE DNI?! ¡NO SIRVE PARA CASI NADIE, VEGANO O NO, ANIMAL!", ok:false}
+  ]},
+  { q: "¿Colágeno para articulaciones y piel?", opciones: [
+    {t:"Sí, te deja de 20 años", r:"¡¿DE 20 AÑOS?! ¡¿SOS CREMA ANTI EDAD AHORA?! ¡EL COLÁGENO ES PROTEÍNA BERRETA, NO TE VA A DEJAR JOVEN, PELOTUDO!", ok:false},
+    {t:"Es proteína incompleta, no es mágico", r:"¡BIEN, POR FIN! ¡ES PROTEÍNA DE BAJA CALIDAD! ¡PARA PIEL Y ARTICULACIONES COMÉ BIEN Y TOMÁ COLÁGENO SI QUERÉS, PERO NO ES MAGIA, GENIO!", ok:true},
+    {t:"Solo si es hidrolizado", r:"¡¿HIDROLIZADO?! ¡¿TE CREÉS QUÍMICO?! ¡HIDROLIZADO O NO, SIGUE SIENDO PROTEÍNA INCOMPLETA, BURRO!", ok:false}
+  ]},
+  { q: "¿Multivitamínico si comes como el orto?", opciones: [
+    {t:"Sí, te salva", r:"¡¿TE SALVA?! ¡¿SOS PELOTUDO?! ¡UN MULTIVITAMÍNICO NO ARREGLA QUE COMAS PIZZA Y COCA TODO EL DÍA, BURRO! ¡COMÉ BIEN PRIMERO!", ok:false},
+    {t:"No, primero comé bien", r:"¡BIEN, LA CONCHA DE TU MADRE! ¡PRIMERO COMIDA DE VERDAD! ¡EL MULTI ES UN SEGURO, NO UN PARCHE PARA COMER MAL, GENIO!", ok:true},
+    {t:"Todos necesitan sí o sí", r:"¡¿TODOS?! ¡¿SOS VENDEDOR?! ¡SI COMÉS VARIADO NO LO NECESITÁS, PELOTUDO! ¡NO VENDAS HUMO!", ok:false}
+  ]},
+  { q: "¿Omega 3: para qué sirve?", opciones: [
+    {t:"Para quemar grasa", r:"¡¿QUEMAR GRASA?! ¡¿EL OMEGA 3 ES SOPLETE?! ¡NO QUEMA GRASA, PELOTUDO! ¡ES PARA INFLAMACIÓN Y CORAZÓN, NO PARA ADELGAZAR!", ok:false},
+    {t:"Antiinflamatorio y corazón", r:"¡BIEN CARAJO! ¡ANTIINFLAMATORIO Y CORAZÓN! ¡NO ES QUEMA GRASA, GENIO! ¡POR FIN LEÉS ALGO!", ok:true},
+    {t:"Para volumen", r:"¡¿VOLUMEN?! ¡¿CON ACEITE DE PESCADO?! ¡NO, BURRO! ¡PARA VOLUMEN COMÉ MÁS, NO TOMES OMEGA!", ok:false}
+  ]},
+  { q: "¿Caseína de noche es mejor que whey?", opciones: [
+    {t:"Sí, mil veces mejor", r:"¡¿MIL VECES?! ¡¿SOS FANÁTICO?! ¡ES PROTEÍNA LENTA, NO MÁGICA, PELOTUDO! ¡SI TOMASTE WHEY A LA NOCHE TAMBIÉN SIRVE, BURRO!", ok:false},
+    {t:"No, es solo más lenta", r:"¡BIEN, POR FIN! ¡ES MÁS LENTA Y LISTO! ¡NO TE VA A PONER GIGANTE POR TOMARLA DE NOCHE, GENIO! ¡PROTEÍNA ES PROTEÍNA!", ok:true},
+    {t:"Solo si no comiste", r:"¡¿SOLO SI NO COMISTE?! ¡¿Y SI COMISTE QUÉ?! ¡SI COMISTE CARNE YA TENÉS PROTEÍNA LENTA, ANIMAL! ¡NO NECESITÁS POLVO!", ok:false}
+  ]},
+  { q: "¿Proteína: cuántos scoops por día?", opciones: [
+    {t:"5 scoops mínimo", r:"¡¿5 SCOOPS?! ¡¿SOS DUEÑO DE LA FÁBRICA DE WHEY?! ¡CON 1 O 2 ALCANZA SI COMÉS BIEN, NO TE HACE FALTA VIVIR A POLVO, PELOTUDO!", ok:false},
+    {t:"1 a 2 si no llegás con comida", r:"¡ESO CARAJO! ¡1 O 2 PARA COMPLETAR! ¡NO PARA REEMPLAZAR TODA LA COMIDA, GENIO! ¡COMÉ POLLO TAMBIÉN!", ok:true},
+    {t:"Ninguno, es química", r:"¡¿QUÍMICA?! ¡¿LA LECHE ES QUÍMICA?! ¡ES LECHE EN POLVO, IGNORANTE! ¡NO ES ESTEROIDE, BURRO!", ok:false}
   ]},
 ]
 
