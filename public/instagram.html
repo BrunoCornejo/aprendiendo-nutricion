@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jugar</title></head>
-<body style="margin:0;background:#f0fdf4;font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center">
-<div style="background:white;padding:30px;border-radius:20px;text-align:center;max-width:340px;box-shadow:0 10px 20px rgba(0,0,0,.2)">
-<h1>🥗 Aprendiendo Nutricion</h1>
-<p>Instagram no deja jugar. Toca aca:</p>
-<a href="intent://aprendiendo-nutricion.vercel.app#Intent;scheme=https;package=com.android.chrome;end" style="display:block;background:#22c55e;color:white;padding:22px;border-radius:15px;font-size:22px;font-weight:bold;text-decoration:none;margin:12px 0">ABRIR EN CHROME</a>
-<a href="https://aprendiendo-nutricion.vercel.app" target="_blank" style="display:block;background:black;color:white;padding:18px;border-radius:15px;font-size:16px;font-weight:bold;text-decoration:none;margin:12px 0">Si no funciona, tocar aca</a>
-<p style="font-size:12px;color:#666;margin-top:15px">Si nada abre: toca los 3 puntitos ⋮ arriba a la derecha y "Abrir en navegador"</p>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprendiendo Nutrición</title>
+</head>
+<body style="margin:0;background:#f0fdf4;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh">
+<div style="background:white;padding:30px;border-radius:20px;text-align:center;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,0.1)">
+<h1 style="margin:0 0 10px">🥦 Aprendiendo Nutrición</h1>
+<p style="color:#555">Instagram no deja jugar. Tocá acá abajo:</p>
+<a href="https://aprendiendo-nutricion.vercel.app?v=1000" target="_blank" style="display:block;background:#22c55e;color:white;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin:15px 0">ABRIR EN CHROME</a>
+<a href="intent://aprendiendo-nutricion.vercel.app?v=1000#Intent;scheme=https;end" style="display:block;background:#e5e7eb;color:#333;padding:12px;border-radius:12px;text-decoration:none;margin-top:10px">Si no abre, tocá acá</a>
+<p style="font-size:12px;color:#999;margin-top:15px">Si nada abre, tocá los 3 puntitos ⋮ arriba y "Abrir en navegador"</p>
 </div>
-</body></html>
+<script>
+// auto intenta abrir afuera
+setTimeout(()=>{ window.open('https://aprendiendo-nutricion.vercel.app?v=1000','_blank') }, 800);
+</script>
+</body>
+</html>
