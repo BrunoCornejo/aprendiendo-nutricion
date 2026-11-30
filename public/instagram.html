@@ -1,20 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jugar</title>
+<title>Abrir Juego</title>
+<script>
+function abrirEnNavegador() {
+  var url = "https://aprendiendo-nutricion.vercel.app";
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
+    window.location.href = "intent://aprendiendo-nutricion.vercel.app#Intent;scheme=https;package=com.android.chrome;end";
+    setTimeout(function(){ window.open(url, "_blank"); }, 800);
+  } else {
+    window.open(url, "_blank");
+  }
+}
+</script>
+<style>
+body{margin:0;background:#f0fdf4;font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:white;padding:24px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.15);max-width:360px;text-align:center}
+.btn{background:#22c55e;color:white;border:none;width:100%;padding:22px;border-radius:14px;font-size:22px;font-weight:bold;cursor:pointer;margin:12px 0}
+.btn2{background:black;color:white;border:none;width:100%;padding:18px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer}
+</style>
 </head>
-<body style="margin:0;background:#f0fdf4;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:sans-serif">
-<div style="text-align:center;padding:24px;max-width:360px">
-<h1>🥗 Aprendiendo Nutricion</h1>
-<p style="font-size:20px;font-weight:bold">Instagram bloquea el juego aqui</p>
-<a href="https://aprendiendo-nutricion.vercel.app" target="_blank" style="display:block;background:#22c55e;color:white;padding:22px;font-size:24px;border-radius:14px;text-decoration:none;font-weight:bold;margin:20px 0">1. TOCA AQUI PARA JUGAR</a>
-<div style="background:white;border:2px solid #22c55e;border-radius:12px;padding:16px;text-align:left">
-<p style="margin:0;font-weight:bold">2. Si ves blanco, hace esto:</p>
-<p style="font-size:28px;text-align:center;margin:10px 0">Toca los 3 puntitos ⋮ arriba a la derecha</p>
-<p style="font-size:22px;text-align:center;font-weight:bold">> Abrir en navegador</p>
-</div>
+<body>
+<div class="card">
+<h1 style="margin:0">🥗 Aprendiendo Nutrición</h1>
+<p>Si Instagram te da pantalla blanca, usá este botón:</p>
+<button class="btn" onclick="abrirEnNavegador()">📱 ABRIR EN NAVEGADOR</button>
+<p style="font-size:14px;color:#666">O toca ⋮ arriba a la derecha > Abrir en navegador</p>
+<button class="btn2" onclick="window.location.href='https://aprendiendo-nutricion.vercel.app'">JUGAR AHORA (intento dentro)</button>
 </div>
 </body>
 </html>
