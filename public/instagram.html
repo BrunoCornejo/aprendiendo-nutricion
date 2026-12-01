@@ -4,35 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abrir Juego</title>
-<style>
-body{margin:0;background:#fff7ed;font-family:system-ui;display:flex;justify-content:center;align-items:center;min-height:100vh;text-align:center;padding:20px}
-.card{background:white;border:4px dashed #ff1493;border-radius:24px;padding:24px;max-width:380px;width:100%}
-h1{color:#ff1493;font-size:28px;margin:0 0 12px}
-.btn{display:block;width:100%;padding:18px 0;border-radius:999px;text-decoration:none;font-weight:800;font-size:20px;margin:12px 0}
-.btn1{background:#ff1493;color:white}
-.btn2{background:white;color:#ff1493;border:3px dashed #ff1493}
-</style>
 </head>
-<body>
-<div class="card">
-<h1>NO ES PARA SENSIBLES 🔥</h1>
-<p>Te estamos sacando de Instagram...</p>
-<a id="abrir" class="btn btn1" href="#">ABRIR AQUÍ</a>
-<a id="fallback" class="btn btn2" href="#">Si no abre tocá aquí</a>
-<p style="font-size:12px;margin-top:10px">Si no abre: 3 puntitos arriba → Abrir en navegador</p>
+<body style="margin:0;background:#fff7ed;font-family:system-ui;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px">
+<div style="background:white;border:4px dashed #ff1493;border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center">
+
+<h1 style="color:#ff1493;font-size:30px;margin:0 0 10px">NO ES PARA SENSIBLES 🔥</h1>
+<p style="margin:0 0 20px">Toca abajo para jugar</p>
+
+<!-- BOTON 1 -->
+<a id="abrir" href="https://aprendiendo-nutricion.vercel.app/?ig=1" style="display:block;width:100%;background:#ff1493;color:white;padding:20px 0;border-radius:999px;text-decoration:none;font-weight:900;font-size:22px;margin:0 0 14px;text-align:center">ABRIR AQUÍ</a>
+
+<!-- BOTON 2 -->
+<a id="fallback" href="https://aprendiendo-nutricion.vercel.app/?ig=1" style="display:block;width:100%;background:white;color:#ff1493;border:3px dashed #ff1493;padding:18px 0;border-radius:999px;text-decoration:none;font-weight:900;font-size:19px;text-align:center">SI NO ABRE TOCÁ AQUÍ</a>
+
+<p style="font-size:11px;color:#666;margin-top:16px">Si no abre: 3 puntitos arriba → Abrir en navegador</p>
 </div>
+
 <script>
 (function(){
-  const base = "https://aprendiendo-nutricion.vercel.app";
-  function freshUrl(){
-    return base + "/?t=" + Date.now() + "&r=" + Math.random().toString(36).substring(2,8) + "&ig=1";
-  }
-  function go(){
-    window.location.replace(freshUrl());
-  }
-  document.getElementById('abrir').onclick = (e)=>{ e.preventDefault(); go(); };
-  document.getElementById('fallback').onclick = (e)=>{ e.preventDefault(); window.open(freshUrl(),'_blank'); setTimeout(go,400); };
-  setTimeout(go, 800);
+  var base = "https://aprendiendo-nutricion.vercel.app";
+  function fresh(){ return base + "/?t=" + Date.now() + "&r=" + Math.random().toString(36).slice(2,8) + "&ig=1"; }
+  var b1 = document.getElementById('abrir');
+  var b2 = document.getElementById('fallback');
+  b1.href = fresh();
+  b2.href = fresh();
+  b1.onclick = function(e){ e.preventDefault(); window.location.replace(fresh()); };
+  b2.onclick = function(e){ e.preventDefault(); window.open(fresh(),'_blank'); setTimeout(function(){ window.location.replace(fresh()); },400); };
+  setTimeout(function(){ window.location.replace(fresh()); }, 1200);
 })();
 </script>
 </body>
