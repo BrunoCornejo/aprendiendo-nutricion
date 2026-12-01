@@ -1,40 +1,79 @@
-const TEMAS=[
-["Pollo","Proteina magra 31g masa limpia","Engordar","Keto","BIEN! POLLO 31G PROTE MAGRA MASA LIMPIA!","100G 165 KCAL NO ENGORDA PELOTUDO!","POLLO TIENE DNI KETO? BURRO!"],
-["Carne roja magra","Hierro hemo + B12 + creatina natural","Engorda","Veneno","BIEN! ROJA HIERRO B12 CREATINA!","MAGRA NO ENGORDA!","MODERACION TOP!"],
-["Salmon","Omega 3 + proteina corazon","Colesterol malo","Sushi","BIEN! SALMON OMEGA 3 PROTE!","BAJA TRIGLI BURRO!","PLANCHA TAMBIEN!"],
-["Huevo entero","Proteina completa barata + colina","Mata","Clara","BIEN! HUEVO PROTE PERFECTA!","MITO VIEJO!","YEMA VITAMINAS!"],
-["Brocoli","Fibra + sulforafano saciedad","Veganos","Engorda","BIEN! BROCOLI FIBRA SULFORAFANO!","TODOS!","35 KCAL BURRO!"],
-["Palta","Grasa buena + potasio saciedad","Engorda mal","Keto","BIEN! PALTA GRASA BUENA!","30G NO ENGORDA!","TODA DIETA!"],
-["Papa","Carbo + potasio volumen","Engorda","Prohibida","BIEN! PAPA CARBO POTASIO MASA!","NO SIEMPRE!","TOP VOLUMEN!"],
-["Avena","Beta glucano + carbo lento","Engorda","Desayuno","BIEN! AVENA BETA GLUCANO!","NINGUN ALIMENTO SOLO ENGORDA!","PRE ENTRENO!"],
-["Lentejas","Proteina vegetal + hierro + fibra","Veganos","Gases","BIEN! LENTEJAS PROTE HIERRO FIBRA!","VOS TAMBIEN!","LAVALAS BIEN!"],
-["Creatina","ATP + fuerza + 1-2kg musculo","Grasa","Riñon","BIEN! CREATINA ATP FUERZA!","AGUA INTRACELULAR NO GRASA!","CON AGUA BIEN!"],
-["Whey","Llegar a proteina diaria","Gigante solo","Quimica","BIEN! WHEY TE SALVA SI NO LLEGAS!","SIN ENTRENO NADA!","ES LECHE!"],
-["Omega 3","Corazon + cerebro antiinflam","Quemar grasa","Musculo","BIEN! OMEGA 3 CORAZON CEREBRO!","NO ES SOPLETE!","NO DA MUSCULO!"],
-["Vitamina D","Huesos + musculo + inmunidad","Solo sol","No sirve","BIEN! VIT D HUESOS FUERZA!","INVIERNO NO LLEGAS!","80% BAJA!"],
-["Magnesio","Sueño + calambres energia","Ancianos","No sirve","BIEN! MAGNESIO SUEÑO CALAMBRES!","70% BAJO!","SI SIRVE!"],
-["Deficit bajar","Comer menos de lo gastado -300","Cortar carbos","Sudar","BIEN! DEFICIT -300 A -500!","CON CARBOS TAMBIEN BAJAS!","SUDOR ES AGUA!"],
-["Dieta flexible","80% sano + 20% gusto cumpliendo macros","Basura libre","No sirve","BIEN! FLEXIBLE 80/20 CUMPLIENDO!","NO ES BASURA LIBRE!","MAS ADHERENCIA!"],
-["Mediterranea","Verduras + oliva + pescado","Solo pasta","Engorda","BIEN! MEDITERRANEA TOP MUNDIAL!","MUCHO MAS QUE PASTA!","CON DEFICIT BAJAS!"],
-["Ayuno 16/8","Herramienta comer menos horas","Quema solo","Acelera x10","BIEN! AYUNO HERRAMIENTA NO PICOTEAR!","SIN DEFICIT NO QUEMA!","NO TURBO!"],
-["Superavit masa","Comer +300 a +500 + prote","Comer todo","Solo prote","BIEN! MASA +300 A +500 PROTE!","ASI TE PONES GORDO!","SIN CARBOS NO RENDIS!"],
-["Definir","Bajar grasa mantener musculo","Bajar peso rapido","Solo cardio","BIEN! DEFINIR BAJAR GRASA NO PESO!","RAPIDO PERDES MUSCULO!","PESAS + PROTE!"]
+import { useState } from 'react'
+
+const BANCO = [
+  { q: "Para que sirve el pollo? #1", opciones: [{t:"Solo engorda", r:"MAL! El pollo es proteina magra", ok:false}, {t:"Proteina magra para masa sin grasa", r:"BIEN! Pollo = 31g proteina magra", ok:true}, {t:"Solo sirve keto", r:"MAL! Sirve para todo", ok:false}] },
+  { q: "Para que sirve la carne roja magra? #2", opciones: [{t:"Hierro, B12 y creatina para fuerza", r:"BIEN! Carne magra = hierro y B12", ok:true}, {t:"Es veneno siempre", r:"MAL! En moderacion es top", ok:false}, {t:"Solo engorda", r:"MAL! Magra es prote pura", ok:false}] },
+  { q: "Para que sirve el pescado azul? #3", opciones: [{t:"Sube colesterol malo", r:"MAL! Omega 3 baja trigliceridos", ok:false}, {t:"Omega 3 y proteina para corazon", r:"BIEN! Salmon = omega 3 + prote", ok:true}, {t:"Solo sushi", r:"MAL! A la plancha tambien", ok:false}] },
+  { q: "Para que sirve el huevo? #4", opciones: [{t:"Te mata por colesterol", r:"MAL! Mito viejo", ok:false}, {t:"Proteina completa barata y saciante", r:"BIEN! Huevo = prote perfecta", ok:true}, {t:"Solo clara", r:"MAL! La yema tiene vitaminas", ok:false}] },
+  { q: "Para que sirve el brocoli? #5", opciones: [{t:"Fibra, vitaminas y antioxidantes", r:"BIEN! Brocoli = fibra + sulforafano", ok:true}, {t:"Solo veganos", r:"MAL! Es para todos", ok:false}, {t:"Engorda mucho", r:"MAL! 35 kcal engorda?", ok:false}] },
+  { q: "Para que sirve la palta? #6", opciones: [{t:"Engorda mal siempre", r:"MAL! Una no engorda", ok:false}, {t:"Grasa buena, potasio y saciedad", r:"BIEN! Palta = grasa buena", ok:true}, {t:"Solo keto", r:"MAL! Sirve en toda dieta", ok:false}] },
+  { q: "Para que sirve la papa? #7", opciones: [{t:"Engorda siempre prohibida", r:"MAL! No si controlas", ok:false}, {t:"Carbo con potasio para entrenar", r:"BIEN! Papa = carbo + potasio", ok:true}, {t:"Sin nutrientes", r:"MAL! Tiene potasio", ok:false}] },
+  { q: "Para que sirve la avena? #8", opciones: [{t:"Carbo lento y fibra que sacia", r:"BIEN! Avena = carbo lento", ok:true}, {t:"Engorda si o si", r:"MAL! Ningun alimento solo engorda", ok:false}, {t:"Solo desayuno", r:"MAL! Pre entreno tambien", ok:false}] },
+  { q: "Para que sirve las lentejas? #9", opciones: [{t:"Proteina vegetal, hierro y fibra", r:"BIEN! Lentejas = prote + hierro", ok:true}, {t:"Solo gases", r:"MAL! Lavalas bien", ok:false}, {t:"Solo veganos", r:"MAL! Vos tambien", ok:false}] },
+  { q: "Para que sirve la creatina? #10", opciones: [{t:"Mas fuerza y 1-2kg musculo", r:"BIEN! Creatina = mas fuerza", ok:true}, {t:"Hincha de grasa", r:"MAL! Agua intracelular", ok:false}, {t:"Es esteroide", r:"MAL! Lo mas estudiado", ok:false}] },
 ];
-const BANCO=[];
-for(let i=0;i<200;i++){
- let t=TEMAS[i%TEMAS.length];
- let cat="carne verduras";
- if(i>=40&&i<80) cat="verduras y suplementos";
- if(i>=80&&i<120) cat="suplementos para que sirven";
- if(i>=120&&i<160) cat="dietas para bajar peso";
- if(i>=160) cat="masa muscular y definir";
- let q=`¿${t[0]} para que sirve? (${cat}) #${i+1}`;
- BANCO.push({q, opciones:[
-  {t:t[2], r:t[5], ok:false},
-  {t:t[1], r:t[4], ok:true},
-  {t:t[3], r:t[6], ok:false}
- ]});
+
+const TOTAL = 200;
+while(BANCO.length < TOTAL){
+  const base = BANCO[BANCO.length % 10];
+  BANCO.push({ q: base.q.replace(/#\d+/, `#${BANCO.length+1}`), opciones: base.opciones });
 }
-function hablar(texto,setHablando){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(texto);const v=window.speechSynthesis.getVoices().find(x=>x.lang.startsWith('es'));if(v)u.voice=v;u.lang='es-AR';u.rate=0.92;u.pitch=1.05;u.onstart=()=>setHablando(true);u.onend=()=>setHablando(false);window.speechSynthesis.speak(u);}
-import { useState, useEffect } from 'react'
-export default function App(){const [inicio,setInicio]=useState(true);const [orden,setOrden]=useState(()=>[...Array(BANCO.length).keys()].sort(()=>Math.random()-0.5));const [pos,setPos]=useState(0);const [show,setShow]=useState(false);const [hablando,setHablando]=useState(false);const [resp,setResp]=useState(null);const [score,setScore]=useState(0);const [fin,setFin]=useState(false);useEffect(()=>{window.speechSynthesis.getVoices();},[]);const p=BANCO[orden[pos]];const seleccion=resp!==null?p.opciones[resp]:null;const siguiente=()=>{setResp(null);setShow(false);setHablando(false);if(pos+1>=orden.length){setFin(true)}else setPos(pos+1)};if(inicio){return(<div style={{minHeight:'100vh',background:'#fff7ed',display:'flex',alignItems:'center',justifyContent:'center',padding:16,fontFamily:'system-ui'}}><div style={{maxWidth:420,width:'100%',background:'white',padding:24,borderRadius:28,border:'3px solid #fecdd3',textAlign:'center'}}><div style={{background:'#fffaf0',border:'2.5px dashed #fda4af',borderRadius:20,padding:'18px 10px',display:'flex',justifyContent:'center',gap:18}}><div style={{width:70,height:70,background:'white',borderRadius:16,display:'flex',alignItems:'center',justifyContent:'center',fontSize:36}}>🥦</div><div style={{width:70,height:70,background:'white',borderRadius:16,display:'flex',alignItems:'center',justifyContent:'center',fontSize:36}}>🤬</div><div style={{width:70,height:70,background:'white',borderRadius:16,display:'flex',alignItems:'center',justifyContent:'center',fontSize:36}}>🍅</div></div><div style={{background:'#fff1f2',border:'2px dashed #fda4af',borderRadius:16,padding:12,marginTop:16,textAlign:'left'}}><b style={{color:'#e11d48',fontSize:13}}>⚠️ NO ES PARA SENSIBLES</b><p style={{margin:'6px 0 0 0',fontSize:13,lineHeight:1.3,fontWeight:600}}>Si te ofendes facil, anda a otro lado. Aca el brocoli te caga a puteadas si la cagas y el tomatito te aplaude si la pegas.</p></div><button onClick={()=>setInicio(false)} style={{width:'100%',marginTop:16,padding:14,borderRadius:16,border:'none',background:'#111827',color:'white',fontWeight:800,cursor:'pointer'}}>EMPEZAR JUEGO →</button></div></div>)}if(fin){return(<div style={{minHeight:'100vh',background:'#fff7ed',display:'flex',alignItems:'center',justifyContent:'center',padding:16}}><div style={{background:'white',padding:24,borderRadius:28,textAlign:'center',border:'3px solid #86efac'}}><div style={{fontSize:64}}>🍅🥦</div><h2>¡TERMINASTE LAS 200!</h2><p style={{fontWeight:700}}>Puntaje: {score} / 200</p><button onClick={()=>{setOrden([...Array(BANCO.length).keys()].sort(()=>Math.random()-0.5));setPos(0);setFin(false);setScore(0)}} style={{width:'100%',marginTop:16,padding:14,borderRadius:16,background:'#111827',color:'white',fontWeight:800}}>JUGAR DE NUEVO</button></div></div>)}return(<div style={{minHeight:'100vh',background:'#fff7ed',padding:16,fontFamily:'system-ui',display:'flex',justifyContent:'center'}}><style>{`@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}} @keyframes enojado{0%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-6deg)}40%{transform:translateX(12px) rotate(6deg)}60%{transform:translateX(-12px)}80%{transform:translateX(12px)}100%{transform:translateX(0)}} @keyframes feliz{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}} .vegetal{animation:flotar 1.6s ease-in-out infinite} .gritando-enojado{animation:enojado 0.12s infinite} .gritando-feliz{animation:feliz 0.2s infinite}`}</style><div style={{maxWidth:460,width:'100%'}}><div style={{textAlign:'center'}}><div style={{display:'inline-block',background:'white',padding:'8px 16px',borderRadius:20,fontWeight:800,border:'1px solid #ffe4e6'}}>{pos+1} / 200 • 🥦 {score} 🍅</div></div><div style={{background:'white',padding:22,borderRadius:28,marginTop:12,border:'3px solid #fecdd3'}}><p style={{fontSize:19,margin:0}}><b>{p.q}</b></p><div style={{marginTop:14}}>{p.opciones.map((op,idx)=><button key={idx} disabled={show} onClick={()=>{setResp(idx);setShow(true);if(op.ok)setScore(s=>s+1);hablar(op.r,setHablando)}} style={{display:'block',width:'100%',padding:14,margin:'10px 0',borderRadius:16,border:'2.5px solid #fecdd3',fontWeight:600,textAlign:'left',background: show && idx===resp ? (op.ok?'#dcfce7':'#fee2e2') : 'white',cursor:'pointer'}}>{op.t}</button>)}</div></div>{show && seleccion && <div style={{marginTop:18,background:'white',border:`4px solid ${seleccion.ok?'#86efac':'#fca5a5'}`,padding:18,borderRadius:28,display:'flex',gap:14,alignItems:'center'}}><div style={{fontSize:72}} className={hablando ? (seleccion.ok ? 'gritando-feliz vegetal' : 'gritando-enojado vegetal') : 'vegetal'}>{seleccion.ok?'🍅':'🥦'}</div><div style={{flex:1}}><div style={{fontSize:11,fontWeight:900,color: seleccion.ok?'#16a34a':'#ef4444'}}>{seleccion.ok?'TOMATITO FELIZ':'BROCOLI ENOJADO'}</div><p style={{fontWeight:800,fontSize:16,marginTop:6}}>{seleccion.r}</p><button onClick={siguiente} style={{display:'block',width:'100%',padding:14,borderRadius:16,border:'none',background:'#f43f5e',color:'white',fontWeight:800,marginTop:12,cursor:'pointer'}}>SIGUIENTE →</button></div></div>}</div></div>)}
+
+export default function App(){
+  const [actual,setActual]=useState(0);
+  const [pts,setPts]=useState(0);
+  const [sel,setSel]=useState(null);
+  const [fin,setFin]=useState(false);
+  const q=BANCO[actual];
+
+  const responder=(op)=>{
+    if(sel) return;
+    setSel(op);
+    if(op.ok) setPts(p=>p+1);
+    setTimeout(()=>{
+      if(actual+1>=BANCO.length) setFin(true);
+      else { setActual(a=>a+1); setSel(null); }
+    },1200);
+  };
+
+  if(fin){
+    return (
+      <div style={{minHeight:'100vh',background:'#0f172a',color:'white',display:'flex',alignItems:'center',justifyContent:'center',padding:20}}>
+        <div style={{background:'#1e293b',padding:32,borderRadius:24,textAlign:'center'}}>
+          <h1>Terminado! {pts}/{BANCO.length}</h1>
+          <p>Sin vacios, todo con opciones validas</p>
+          <button onClick={()=>location.reload()} style={{marginTop:16,background:'#22c55e',color:'black',padding:'12px 24px',borderRadius:999,border:'none',fontWeight:800}}>Reiniciar</button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div style={{minHeight:'100vh',background:'#0f172a',color:'white',fontFamily:'sans-serif',padding:16}}>
+      <div style={{maxWidth:700,margin:'0 auto'}}>
+        <div style={{display:'flex',justifyContent:'space-between',fontWeight:900,padding:'12px 0'}}>
+          <span>🥦 APRENDIENDO NUTRICION</span>
+          <span style={{background:'#1e293b',padding:'6px 12px',borderRadius:999}}>{actual+1}/200 | {pts}</span>
+        </div>
+        <div style={{background:'#1e293b',padding:24,borderRadius:24}}>
+          <h2 style={{fontSize:22,fontWeight:800}}>{q.q}</h2>
+          <div style={{display:'grid',gap:12,marginTop:20}}>
+            {q.opciones.map((op,i)=>{
+              let bg='#334155';
+              if(sel){
+                if(op.ok) bg='#22c55e';
+                else if(sel.t===op.t) bg='#ef4444';
+              }
+              return (
+                <button key={i} onClick={()=>responder(op)} disabled={!!sel} style={{background:bg,color:sel&&(op.ok||sel.t===op.t)?'black':'white',border:'none',padding:'16px',borderRadius:16,textAlign:'left',fontWeight:700,cursor:'pointer'}}>
+                  {String.fromCharCode(65+i)}) {op.t}
+                </button>
+              )
+            })}
+          </div>
+          {sel && <div style={{marginTop:16,padding:16,borderRadius:16,background:sel.ok?'#dcfce7':'#fee2e2',color:sel.ok?'#166534':'#991b1b',fontWeight:700}}>{sel.r}</div>}
+        </div>
+      </div>
+    </div>
+  )
+}
