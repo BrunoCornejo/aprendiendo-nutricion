@@ -5,77 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abrir Juego</title>
 </head>
-<body style="margin:0;background:#fff7ed;font-family:system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px">
-<div style="background:white;border:4px dashed #ff1493;border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.1)">
-
-<h1 style="color:#ff1493;font-size:32px;margin:0 0 8px;font-weight:900">NO ES PARA SENSIBLES 🔥</h1>
-<p style="margin:0 0 20px;color:#333">Toca abajo para jugar - 150 preguntas</p>
-
-<a id="abrir" href="#" style="display:block;width:100%;background:#ff1493;color:white;padding:20px 0;border-radius:999px;text-decoration:none;font-weight:900;font-size:22px;margin:0 0 14px;text-align:center;box-sizing:border-box">ABRIR AQUÍ - FUERA DE INSTAGRAM</a>
-
-<a id="historia" href="#" style="display:block;width:100%;background:#111827;color:white;padding:18px 0;border-radius:999px;text-decoration:none;font-weight:900;font-size:19px;margin:0 0 14px;text-align:center;box-sizing:border-box">📸 COMPARTIR EN MI HISTORIA</a>
-
-<a id="fallback" href="#" style="display:block;width:100%;background:white;color:#ff1493;border:3px dashed #ff1493;padding:18px 0;border-radius:999px;text-decoration:none;font-weight:900;font-size:19px;text-align:center;box-sizing:border-box">SI NO ABRE TOCÁ AQUÍ</a>
-
-<p style="font-size:11px;color:#666;margin-top:16px">Si no abre: 3 puntitos arriba → Abrir en navegador</p>
+<body style="margin:0;background:#fff7ed;font-family:system-ui;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px">
+<div style="background:white;border:2px solid #e5e7eb;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center">
+<h2 style="margin:0 0 6px;font-size:20px">Juego de Nutrición</h2>
+<p style="margin:0 0 16px;color:#666;font-size:14px">150 preguntas - Tocá para jugar</p>
+<a id="abrir" href="#" style="display:block;background:#111827;color:white;padding:12px 0;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;margin-bottom:10px">Abrir juego</a>
+<a id="historia" href="#" style="display:block;background:white;color:#111827;border:1px solid #d1d5db;padding:11px 0;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px">Compartir en historia</a>
 </div>
-
 <script>
 (function(){
   var base = "https://aprendiendo-nutricion.vercel.app";
-  function fresh(){ 
-    return base + "/?t=" + Date.now() + "&r=" + Math.random().toString(36).slice(2,8) + "&ig=1"; 
-  }
-  var url = fresh();
-  var b1 = document.getElementById('abrir');
-  var b2 = document.getElementById('fallback');
-  var bHistoria = document.getElementById('historia');
-  b1.href = url;
-  b2.href = url;
-
-  // 1. SACAR DE INSTAGRAM - abre en navegador externo
-  function salirDeInstagram(){
+  function fresh(){ return base + "/?t=" + Date.now(); }
+  function salir(){
     var link = fresh();
-    // Android: Intent para forzar Chrome
     var isAndroid = /Android/i.test(navigator.userAgent);
     if(isAndroid){
       window.location.href = "intent://" + link.replace("https://","") + "#Intent;scheme=https;package=com.android.chrome;end";
-      setTimeout(function(){ window.open(link,'_blank'); }, 800);
+      setTimeout(function(){ window.open(link,'_blank'); }, 600);
     } else {
-      // iPhone: abre en Safari externo
       window.open(link,'_blank');
-      setTimeout(function(){ window.location.replace(link); }, 400);
     }
   }
-  b1.onclick = function(e){ e.preventDefault(); salirDeInstagram(); };
-  b2.onclick = function(e){ e.preventDefault(); salirDeInstagram(); };
-
-  // 2. COMPARTIR EN HISTORIA DE INSTAGRAM
-  bHistoria.onclick = function(e){
+  document.getElementById('abrir').onclick = function(e){ e.preventDefault(); salir(); };
+  document.getElementById('historia').onclick = function(e){
     e.preventDefault();
     var link = fresh();
-    var texto = "NO ES PARA SENSIBLES 🔥 Jugá las 150 preguntas de nutrición 🥦🍅 " + link;
-
-    // Si el celu tiene compartir nativo, abre el menú y elegís Instagram > Historia
-    if(navigator.share){
-      navigator.share({
-        title: 'NO ES PARA SENSIBLES',
-        text: texto,
-        url: link
-      }).catch(function(){ window.open("https://www.instagram.com/", "_blank"); });
-    } else {
-      // Fallback: abre Instagram para que pegues el link en tu historia
-      // Copia el link al portapapeles
-      navigator.clipboard.writeText(link).then(function(){
-        alert("Link copiado ✅ Ahora pegalo en tu Historia");
-        window.location.href = "instagram://story-camera";
-        setTimeout(function(){ window.open("https://www.instagram.com/", "_blank"); }, 800);
-      });
-    }
+    if(navigator.share){ navigator.share({ url: link }); }
+    else { navigator.clipboard.writeText(link).then(function(){ alert("Link copiado"); }); }
   };
-
-  // Auto-abrir fuera de Instagram a los 1.5s como tenías vos
-  setTimeout(function(){ salirDeInstagram(); }, 1500);
 })();
 </script>
 </body>
