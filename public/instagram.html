@@ -9,29 +9,29 @@
 <div style="background:white;border:2px solid #e5e7eb;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center">
 <h2 style="margin:0 0 6px;font-size:20px">Juego de Nutrición</h2>
 <p style="margin:0 0 16px;color:#666;font-size:14px">150 preguntas - Tocá para jugar</p>
-<a id="abrir" href="#" style="display:block;background:#111827;color:white;padding:12px 0;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;margin-bottom:10px">Abrir juego</a>
-<a id="historia" href="#" style="display:block;background:white;color:#111827;border:1px solid #d1d5db;padding:11px 0;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px">Compartir en historia</a>
+
+<a id="btnGoogle" href="#" style="display:block;background:#111827;color:white;padding:12px 0;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px;margin-bottom:10px">Abrir en Google</a>
+<a id="btnVercel" href="#" style="display:block;background:white;color:#111827;border:1px solid #d1d5db;padding:11px 0;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px">Abrir en Vercel</a>
+
+<p style="font-size:11px;color:#999;margin-top:12px">Si uno no abre, probá el otro</p>
 </div>
+
 <script>
 (function(){
   var base = "https://aprendiendo-nutricion.vercel.app";
   function fresh(){ return base + "/?t=" + Date.now(); }
-  function salir(){
-    var link = fresh();
-    var isAndroid = /Android/i.test(navigator.userAgent);
-    if(isAndroid){
-      window.location.href = "intent://" + link.replace("https://","") + "#Intent;scheme=https;package=com.android.chrome;end";
-      setTimeout(function(){ window.open(link,'_blank'); }, 600);
-    } else {
-      window.open(link,'_blank');
-    }
-  }
-  document.getElementById('abrir').onclick = function(e){ e.preventDefault(); salir(); };
-  document.getElementById('historia').onclick = function(e){
+
+  document.getElementById('btnGoogle').onclick = function(e){
     e.preventDefault();
     var link = fresh();
-    if(navigator.share){ navigator.share({ url: link }); }
-    else { navigator.clipboard.writeText(link).then(function(){ alert("Link copiado"); }); }
+    window.location.href = "intent://" + link.replace("https://","") + "#Intent;scheme=https;package=com.android.chrome;end";
+    setTimeout(function(){ window.location.href = link; }, 1200);
+  };
+
+  document.getElementById('btnVercel').onclick = function(e){
+    e.preventDefault();
+    var link = fresh();
+    window.location.href = link;
   };
 })();
 </script>
